@@ -36,6 +36,7 @@ const unknownRulePrefixes = [
   "@typescript-eslint",
   "html",
   "unicorn",
+  "vitest",
 ];
 if (!hasBabelConflictRules) unknownRulePrefixes.push("@babel");
 const unknownRuleAllowlist = new RegExp(`^(${unknownRulePrefixes.join("|")})/`);

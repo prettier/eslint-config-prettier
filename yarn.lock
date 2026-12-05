@@ -1991,7 +1991,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/scope-manager@npm:8.75.0":
+"@typescript-eslint/scope-manager@npm:8.75.0, @typescript-eslint/scope-manager@npm:^8.71.2":
   version: 8.75.0
   resolution: "@typescript-eslint/scope-manager@npm:8.75.0"
   dependencies:
@@ -2056,7 +2056,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/utils@npm:8.75.0, @typescript-eslint/utils@npm:^8.32.1":
+"@typescript-eslint/utils@npm:8.75.0, @typescript-eslint/utils@npm:^8.32.1, @typescript-eslint/utils@npm:^8.71.2":
   version: 8.75.0
   resolution: "@typescript-eslint/utils@npm:8.75.0"
   dependencies:
@@ -2477,6 +2477,28 @@ __metadata:
   bin:
     patch-package: index.js
   checksum: 10c0/8f208d3c78432deafe098a541037118e25141ca7d1282228b2d90dbf3898c94c1c6dbd82c70d69e51e1f7c5559263d04e235140d2da81fab3c7af36c35dafaf9
+  languageName: node
+  linkType: hard
+
+"@vitest/eslint-plugin@npm:^1.6.28":
+  version: 1.6.28
+  resolution: "@vitest/eslint-plugin@npm:1.6.28"
+  dependencies:
+    "@typescript-eslint/scope-manager": "npm:^8.71.2"
+    "@typescript-eslint/utils": "npm:^8.71.2"
+  peerDependencies:
+    "@typescript-eslint/eslint-plugin": "*"
+    eslint: ">=8.57.0"
+    typescript: ">=6.0.0"
+    vitest: "*"
+  peerDependenciesMeta:
+    "@typescript-eslint/eslint-plugin":
+      optional: true
+    typescript:
+      optional: true
+    vitest:
+      optional: true
+  checksum: 10c0/d4ea5a3ef62ea3d5630aa61500433fc36c4c5149e1d6fc9f22d96309e31bc9e611f7df351539994bfe2224406bad6e6c51c6f6d77bbfb1301e3f808160b0eb6e
   languageName: node
   linkType: hard
 
@@ -3582,6 +3604,7 @@ __metadata:
     "@typescript-eslint/parser": "npm:^8.75.0"
     "@typescript/native": "npm:typescript@^7.0.2"
     "@unts/patch-package": "npm:^8.1.2"
+    "@vitest/eslint-plugin": "npm:^1.6.28"
     clean-pkg-json: "npm:^2.1.0"
     eslint: "npm:^10.16.0"
     eslint-config-google: "npm:^0.14.0"

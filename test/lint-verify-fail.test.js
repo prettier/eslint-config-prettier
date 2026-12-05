@@ -71,7 +71,7 @@ describe("test-lint/ causes errors without eslint-config-prettier", () => {
       .basename(data.filePath)
       .replace(/\.(?:js|jsx|ts|html)$|-file\.vue$/, "");
 
-    // The following are ESM only without eslintrc supported now
+    // These plugins are only enabled in the flat-config fixtures.
     if (
       useEslintrc &&
       [
@@ -80,6 +80,7 @@ describe("test-lint/ causes errors without eslint-config-prettier", () => {
         "@stylistic__jsx",
         "@stylistic__ts",
         "unicorn",
+        "vitest",
       ].includes(name)
     ) {
       continue;

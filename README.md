@@ -72,6 +72,7 @@ eslint-config-prettier not only turns off _core_ rules, but also some from these
 - [@html-eslint/eslint-plugin]
 - [@stylistic/eslint-plugin]
 - [@typescript-eslint/eslint-plugin]
+- [@vitest/eslint-plugin] (flat config; use the `vitest` plugin name)
 - [eslint-plugin-babel]
 - [eslint-plugin-flowtype]
 - [eslint-plugin-ft-flow]
@@ -914,6 +915,7 @@ CI also runs `npm run test:stylistic`, which checks that every `@stylistic` rule
 [eslint-plugin-react]: https://github.com/yannickcr/eslint-plugin-react
 [eslint-plugin-standard]: https://github.com/xjamundx/eslint-plugin-standard
 [eslint-plugin-unicorn]: https://github.com/sindresorhus/eslint-plugin-unicorn
+[@vitest/eslint-plugin]: https://github.com/vitest-dev/eslint-plugin-vitest
 [eslint-plugin-vue]: https://github.com/vuejs/eslint-plugin-vue
 [eslint.config.js (flat config)]: https://eslint.org/docs/latest/use/configure/configuration-files-new
 [eslintrc]: https://eslint.org/docs/latest/use/configure/configuration-files
