@@ -83,6 +83,7 @@
     "@typescript-eslint/eslint-plugin": "^8.32.0",
     "@typescript-eslint/parser": "^8.32.0",
     "@unts/patch-package": "^8.1.1",
+    "@vitest/eslint-plugin": "1.6.24",
     "clean-pkg-json": "^1.3.0",
     "eslint": "^9.26.0",
     "eslint-config-google": "^0.14.0",

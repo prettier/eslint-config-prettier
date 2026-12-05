@@ -128,8 +128,9 @@ test("there are no unknown rules", () => {
       expect(
         ruleName == null ||
           !useEslintrc ||
-          // The following are ESM only without eslintrc supported now
-          /^(@stylistic|@typescript-eslint|unicorn)\//.exec(ruleName) != null
+          // These plugin names are not loaded by the legacy test configuration.
+          /^(@stylistic|@typescript-eslint|unicorn|vitest)\//.exec(ruleName) !=
+            null
       ).toBe(true);
     });
   } else {
