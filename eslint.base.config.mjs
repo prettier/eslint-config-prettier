@@ -21,6 +21,7 @@ import react from "eslint-plugin-react";
 import unicorn from "eslint-plugin-unicorn";
 import vue from "eslint-plugin-vue";
 import globals from "globals";
+import vitest from "@vitest/eslint-plugin";
 
 import eslintrcBase from "./.eslintrc.base.js";
 
@@ -46,6 +47,7 @@ export default [
       "@stylistic/ts": stylisticTs,
       "flowtype": fixupPluginRules(flowtype),
       standard,
+      vitest,
     },
   },
   {
@@ -85,6 +87,10 @@ export default [
       "react/jsx-filename-extension": "off",
       "react/jsx-no-bind": "off",
     },
+  },
+  {
+    files: ["test-lint/vitest.js"],
+    rules: { "vitest/padding-around-test-blocks": "error" },
   },
   { files: ["test-lint/@stylistic.js"], ...stylistic.configs.all },
   {

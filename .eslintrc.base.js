@@ -26,8 +26,8 @@ module.exports = {
             return [];
           }
           const pluginName = parts[0];
-          // The following are ESM only without eslintrc supported now
-          return ["@stylistic", "unicorn"].includes(pluginName)
+          // These plugin names are used only in our flat config.
+          return ["@stylistic", "unicorn", "vitest"].includes(pluginName)
             ? []
             : pluginName;
         })

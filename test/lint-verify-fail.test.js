@@ -57,7 +57,7 @@ describe("test-lint/ causes errors without eslint-config-prettier", () => {
     // Ignore messages that are not related to rules, for example: `Unused eslint-disable directive` which are expected
     const ruleIds = data.messages.flatMap((message) => message.ruleId || []);
 
-    // The following are ESM only without eslintrc supported now
+    // These plugins are only enabled in the flat-config fixtures.
     if (
       useEslintrc &&
       [
@@ -66,6 +66,7 @@ describe("test-lint/ causes errors without eslint-config-prettier", () => {
         "@stylistic__jsx",
         "@stylistic__ts",
         "unicorn",
+        "vitest",
       ].includes(name)
     ) {
       return;
