@@ -6,6 +6,8 @@ This lets you use your favorite shareable config without letting its stylistic c
 
 Note that this config _only_ turns rules _off,_ so it only makes sense using it together with some other config.
 
+If the other configs and plugins you use do not enable formatting rules (for example, modern ESLint core `recommended` configs without stylistic rules or `@stylistic` rules), you do not need `eslint-config-prettier`—and you can still run the [CLI helper tool](#cli-helper-tool) to check whether any enabled rules conflict.
+
 [prettier]: https://github.com/prettier/prettier
 
 ## Installation
