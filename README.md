@@ -72,7 +72,7 @@ eslint-config-prettier not only turns off _core_ rules, but also some from these
 - [@html-eslint/eslint-plugin]
 - [@stylistic/eslint-plugin]
 - [@typescript-eslint/eslint-plugin]
-- [@vitest/eslint-plugin] (flat config; use the `vitest` plugin name)
+- [@vitest/eslint-plugin]
 - [eslint-plugin-babel]
 - [eslint-plugin-flowtype]
 - [eslint-plugin-ft-flow]

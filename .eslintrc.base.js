@@ -7,6 +7,7 @@
 
 const config = require("./index.js");
 const { hasBabelConflictRules } = require("./scripts/babel-conflict-rules");
+const { canUseVitestPlugin } = require("./scripts/vitest-plugin");
 
 const includeDeprecated = !process.env.ESLINT_CONFIG_PRETTIER_NO_DEPRECATED;
 
@@ -48,9 +49,7 @@ module.exports = {
   ignorePatterns: [
     // `@babel/eslint-plugin` 8 removed the rules that test-lint/@babel.js needs.
     ...(hasBabelConflictRules ? [] : ["test-lint/@babel.js"]),
-    // `@vitest/eslint-plugin` needs `structuredClone` (Node.js 17+), and no
-    // released version supports Node.js 16.
-    ...(typeof structuredClone === "function" ? [] : ["test-lint/vitest.js"]),
+    ...(canUseVitestPlugin ? [] : ["test-lint/vitest.js"]),
   ],
   env: {
     es6: true,

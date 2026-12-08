@@ -10,6 +10,7 @@ const fs = require("fs");
 const path = require("path");
 
 const { hasBabelConflictRules } = require("../scripts/babel-conflict-rules");
+const { canUseVitestPlugin } = require("../scripts/vitest-plugin");
 
 const useEslintrc = process.env.ESLINT_USE_FLAT_CONFIG === "false";
 
@@ -22,8 +23,7 @@ const testLintFiles = fs
       (useEslintrc || name !== "flowtype.js") &&
       // `@babel/eslint-plugin` 8 has no rule that conflicts with Prettier.
       (hasBabelConflictRules || name !== "@babel.js") &&
-      // `@vitest/eslint-plugin` needs `structuredClone` (Node.js 17+).
-      (typeof structuredClone === "function" || name !== "vitest.js")
+      (canUseVitestPlugin || name !== "vitest.js")
   );
 
 /**
