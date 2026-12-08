@@ -7,6 +7,7 @@
 
 const config = require("./index.js");
 const { hasBabelConflictRules } = require("./scripts/babel-conflict-rules");
+const { canUseVitestPlugin } = require("./scripts/vitest-plugin");
 
 const includeDeprecated = !process.env.ESLINT_CONFIG_PRETTIER_NO_DEPRECATED;
 
@@ -29,7 +30,13 @@ module.exports = {
           const pluginName = parts[0];
           // The following are ESM only without eslintrc supported now, and
           // `html` is only another namespace of `@html-eslint`.
-          return ["@stylistic", "html", "unicorn"].includes(pluginName)
+          return [
+            "@stylistic",
+            "@vitest",
+            "html",
+            "unicorn",
+            "vitest",
+          ].includes(pluginName)
             ? []
             : pluginName;
         })
@@ -39,8 +46,11 @@ module.exports = {
     ecmaVersion: 2018,
     sourceType: "script",
   },
-  // `@babel/eslint-plugin` 8 removed the rules that test-lint/@babel.js needs.
-  ignorePatterns: hasBabelConflictRules ? [] : ["test-lint/@babel.js"],
+  ignorePatterns: [
+    // `@babel/eslint-plugin` 8 removed the rules that test-lint/@babel.js needs.
+    ...(hasBabelConflictRules ? [] : ["test-lint/@babel.js"]),
+    ...(canUseVitestPlugin ? [] : ["test-lint/vitest.js"]),
+  ],
   env: {
     es6: true,
     node: true,

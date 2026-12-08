@@ -24,9 +24,11 @@ import unicorn from "eslint-plugin-unicorn";
 import vue from "eslint-plugin-vue";
 import globals from "globals";
 import * as hermesEslint from "hermes-eslint";
+import vitest from "@vitest/eslint-plugin";
 
 import eslintrcBase from "./.eslintrc.base.js";
 import { hasBabelConflictRules } from "./scripts/babel-conflict-rules.js";
+import { canUseVitestPlugin } from "./scripts/vitest-plugin.js";
 
 const require = createRequire(import.meta.url);
 
@@ -39,6 +41,7 @@ export default [
     ignores: ["test-lint/flowtype.js"],
   },
   ...(hasBabelConflictRules ? [] : [{ ignores: ["test-lint/@babel.js"] }]),
+  ...(canUseVitestPlugin ? [] : [{ ignores: ["test-lint/vitest.js"] }]),
   google,
   {
     plugins: {
@@ -55,6 +58,7 @@ export default [
       "flowtype": fixupPluginRules(flowtype),
       "ft-flow": fixupPluginRules(ftFlow),
       "standard": fixupPluginRules(standard),
+      vitest,
     },
   },
   {
@@ -145,6 +149,10 @@ export default [
       "react/jsx-filename-extension": "off",
       "react/jsx-no-bind": "off",
     },
+  },
+  {
+    files: ["test-lint/vitest.js"],
+    rules: { "vitest/padding-around-test-blocks": "error" },
   },
   { files: ["test-lint/@stylistic.js"], ...stylistic.configs.all },
   {

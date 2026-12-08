@@ -13,9 +13,13 @@ const { hasBabelConflictRules } = require("../scripts/babel-conflict-rules");
 const ROOT = path.join(__dirname, "..");
 const TEST_CONFIG_DIR = path.join(ROOT, "test-config");
 
-// `@html-eslint/eslint-plugin` exposes the same rules under both the
-// `@html-eslint` and the `html` namespaces.
-const PLUGIN_ALIASES = { html: "@html-eslint" };
+// Some plugins expose their rules under more than one namespace. Map them to
+// the package name, which is what the README documents.
+const PLUGIN_ALIASES = {
+  "@vitest": "@vitest/eslint-plugin",
+  "html": "@html-eslint",
+  "vitest": "@vitest/eslint-plugin",
+};
 
 const plugins = [
   ...new Set(
@@ -34,8 +38,10 @@ const plugins = [
 const unknownRulePrefixes = [
   "@stylistic",
   "@typescript-eslint",
+  "@vitest",
   "html",
   "unicorn",
+  "vitest",
 ];
 if (!hasBabelConflictRules) unknownRulePrefixes.push("@babel");
 const unknownRuleAllowlist = new RegExp(`^(${unknownRulePrefixes.join("|")})/`);
@@ -88,6 +94,7 @@ const testablePlugins = plugins.filter(
 const TEST_LINT_FILES = {
   "@html-eslint": "@html-eslint.html",
   "@typescript-eslint": "@typescript-eslint.ts",
+  "@vitest/eslint-plugin": "vitest.js",
   "vue": "vue-file.vue",
 };
 

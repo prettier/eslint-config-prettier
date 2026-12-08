@@ -10,6 +10,7 @@ const fs = require("fs");
 const path = require("path");
 
 const { hasBabelConflictRules } = require("../scripts/babel-conflict-rules");
+const { canUseVitestPlugin } = require("../scripts/vitest-plugin");
 
 const useEslintrc = process.env.ESLINT_USE_FLAT_CONFIG === "false";
 
@@ -21,7 +22,8 @@ const testLintFiles = fs
       // TODO: Figure out how to get flowtype running in flat config.
       (useEslintrc || name !== "flowtype.js") &&
       // `@babel/eslint-plugin` 8 has no rule that conflicts with Prettier.
-      (hasBabelConflictRules || name !== "@babel.js")
+      (hasBabelConflictRules || name !== "@babel.js") &&
+      (canUseVitestPlugin || name !== "vitest.js")
   );
 
 /**
@@ -71,7 +73,7 @@ describe("test-lint/ causes errors without eslint-config-prettier", () => {
       .basename(data.filePath)
       .replace(/\.(?:js|jsx|ts|html)$|-file\.vue$/, "");
 
-    // The following are ESM only without eslintrc supported now
+    // These plugins are only enabled in the flat-config fixtures.
     if (
       useEslintrc &&
       [
@@ -80,6 +82,7 @@ describe("test-lint/ causes errors without eslint-config-prettier", () => {
         "@stylistic__jsx",
         "@stylistic__ts",
         "unicorn",
+        "vitest",
       ].includes(name)
     ) {
       continue;
