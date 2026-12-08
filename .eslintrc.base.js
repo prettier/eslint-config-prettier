@@ -54,6 +54,8 @@ module.exports = {
     "prefer-arrow-callback": "error",
     // Force a conflict with Prettier in test-lint/flowtype.js.
     "flowtype/object-type-delimiter": ["error", "semicolon"],
+    // Force a conflict with Prettier in test-lint/ft-flow.js.
+    "ft-flow/object-type-delimiter": ["error", "semicolon"],
     "react/jsx-filename-extension": "off",
     "react/jsx-no-bind": "off",
     // Force a conflict with Prettier in test-lint/standard.js.
@@ -101,8 +103,28 @@ module.exports = {
       parser: "@typescript-eslint/parser",
     },
     {
-      files: ["test-lint/{react,flowtype}.js", "test-lint/@stylistic__jsx.jsx"],
+      files: [
+        "test-lint/{react,flowtype,ft-flow}.js",
+        "test-lint/@stylistic__jsx.jsx",
+      ],
       parser: "@babel/eslint-parser",
+    },
+    {
+      files: ["test-lint/flowtype.js"],
+      rules: {
+        "ft-flow/object-type-delimiter": "off",
+      },
+    },
+    {
+      files: ["test-lint/ft-flow.js"],
+      rules: {
+        ...Object.fromEntries(
+          Object.keys(
+            require("eslint-plugin-flowtype").configs.recommended.rules
+          ).map((rule) => [rule, "off"])
+        ),
+        "flowtype/object-type-delimiter": "off",
+      },
     },
     {
       files: ["**/*.d.ts"],
