@@ -7,21 +7,5 @@
     "eslint-find-rules",
     "eslint-plugin-standard",
     "yarn"
-  ],
-  "packageRules": [
-    {
-      "description": "eslint-plugin-unicorn >= 60 adds recommended rules that require refactoring this repository’s published files, which is out of scope for dependency updates",
-      "matchDepNames": [
-        "eslint-plugin-unicorn"
-      ],
-      "allowedVersions": "<60.0.0"
-    },
-    {
-      "description": "@babel 8 is ESM-only and requires Node.js >= 22.18, while this project still tests Node.js 16/18/20",
-      "matchPackageNames": [
-        "/^@babel\\//"
-      ],
-      "allowedVersions": "<8.0.0"
-    }
   ]
 }

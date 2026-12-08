@@ -70,6 +70,11 @@ jobs:
         if: ${{ matrix.eslint != 10 }}
         run: yarn add -D eslint@${{ matrix.eslint }} eslint-plugin-unicorn@${{ matrix.unicorn || 59 }}
 
+      # `@babel/*` 8 is ESM-only and requires Node.js >= 22.18.
+      - name: Pin @babel for Node.js ${{ matrix.node }}
+        if: ${{ matrix.node < 22 }}
+        run: yarn add -D @babel/core@7 @babel/eslint-parser@7 @babel/eslint-plugin@7 @babel/plugin-syntax-flow@7 @babel/plugin-syntax-jsx@7 @babel/plugin-transform-react-jsx@7
+
       # `vue-eslint-parser`/`eslint-plugin-vue` 10.x need Node.js 18.18+,
       # `vue-eslint-parser` 10.2+ uses `Array.prototype.findLastIndex` and
       # `jest` 30 uses `os.availableParallelism` (Node.js 18.14+).

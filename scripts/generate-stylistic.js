@@ -38,7 +38,7 @@ for (const delimiter of ["", "/"])
     }
 
 const rulesForREADME = [
-  ...`${require("fs").readFileSync(`${__dirname}/../README.md`)}`.matchAll(
+  ...String(require("fs").readFileSync(`${__dirname}/../README.md`)).matchAll(
     /### \[(.+)]/g
   ),
 ]

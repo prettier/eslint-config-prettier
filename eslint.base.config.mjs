@@ -25,6 +25,7 @@ import globals from "globals";
 import * as hermesEslint from "hermes-eslint";
 
 import eslintrcBase from "./.eslintrc.base.js";
+import { hasBabelConflictRules } from "./scripts/babel-conflict-rules.js";
 
 const require = createRequire(import.meta.url);
 
@@ -36,6 +37,7 @@ export default [
     // TODO: Figure out how to get flowtype running in flat config.
     ignores: ["test-lint/flowtype.js"],
   },
+  ...(hasBabelConflictRules ? [] : [{ ignores: ["test-lint/@babel.js"] }]),
   google,
   {
     plugins: {
@@ -92,6 +94,17 @@ export default [
         },
       };
     }),
+  ...(hasBabelConflictRules
+    ? [
+        {
+          // test-lint/@babel.js covers this rule.
+          files: ["test-lint/babel.js"],
+          rules: {
+            "@babel/object-curly-spacing": "off",
+          },
+        },
+      ]
+    : []),
   {
     files: ["test-lint/flowtype.js"],
     rules: {

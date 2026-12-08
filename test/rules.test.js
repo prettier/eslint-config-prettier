@@ -8,6 +8,7 @@ const childProcess = require("child_process");
 const fs = require("fs");
 const path = require("path");
 const config = require("../");
+const { hasBabelConflictRules } = require("../scripts/babel-conflict-rules");
 
 const ROOT = path.join(__dirname, "..");
 const TEST_CONFIG_DIR = path.join(ROOT, "test-config");
@@ -33,7 +34,7 @@ function createTestConfigDir() {
   // Note: With flat config, ESLint throws errors for _removed_ rules if
   // set to anything other than "off".
   const newRules = Object.fromEntries(
-    Object.entries(config.rules).map(([ruleName]) => [ruleName, "warn"])
+    Object.keys(config.rules).map((ruleName) => [ruleName, "warn"])
   );
 
   const newConfig = { ...config, rules: newRules };
@@ -60,19 +61,23 @@ function createTestConfigDir() {
 }
 
 describe("all plugins have tests in test-lint/", () => {
-  plugins.forEach((plugin) => {
-    test(plugin, () => {
-      const testFileName =
-        plugin === "vue"
-          ? "vue-file.vue"
-          : plugin === "@typescript-eslint"
-            ? `${plugin}.ts`
-            : `${plugin}.js`;
-      expect(fs.existsSync(path.join(ROOT, "test-lint", testFileName))).toBe(
-        true
-      );
+  plugins
+    // `@babel/eslint-plugin` 8 removed the rules that `index.js` still lists for
+    // users on v7, so there is no `@babel` rule left to test.
+    .filter((plugin) => plugin !== "@babel" || hasBabelConflictRules)
+    .forEach((plugin) => {
+      test(plugin, () => {
+        const testFileName =
+          plugin === "vue"
+            ? "vue-file.vue"
+            : plugin === "@typescript-eslint"
+              ? `${plugin}.ts`
+              : `${plugin}.js`;
+        expect(fs.existsSync(path.join(ROOT, "test-lint", testFileName))).toBe(
+          true
+        );
+      });
     });
-  });
 });
 
 describe("all plugins are mentioned in the README", () => {
@@ -102,11 +107,11 @@ describe("all special rules are mentioned in the README", () => {
 });
 
 describe('all rules are set to "off" or 0', () => {
-  Object.entries(config.rules).forEach(([name, value]) => {
+  for (const [name, value] of Object.entries(config.rules)) {
     test(name, () => {
       expect(value === "off" || value === 0).toBe(true);
     });
-  });
+  }
 });
 
 test("there are no unknown rules", () => {
@@ -133,8 +138,13 @@ test("there are no unknown rules", () => {
       expect(
         ruleName == null ||
           !useEslintrc ||
-          // The following are ESM only without eslintrc supported now
-          /^(@stylistic|@typescript-eslint|unicorn)\//.exec(ruleName) != null
+          // The following are ESM only without eslintrc supported now, and
+          // `@babel/eslint-plugin` 8 removed the `@babel/*` rules that
+          // `index.js` keeps for users on v7.
+          (hasBabelConflictRules
+            ? /^(@stylistic|@typescript-eslint|unicorn)\//
+            : /^(@babel|@stylistic|@typescript-eslint|unicorn)\//
+          ).exec(ruleName) != null
       ).toBe(true);
     });
   } else {
@@ -146,7 +156,7 @@ test("there are no unknown rules", () => {
 // which removed the `useEslintrc` option. The eslintrc test runs keep covering
 // this on the CI jobs that downgrade ESLint to 8/9.
 const testDeprecatedRules =
-  Number(require("eslint/package.json").version.split(".")[0]) < 10
+  Number(require("eslint/package.json").version.split(".", 1)[0]) < 10
     ? test
     : test.skip;
 

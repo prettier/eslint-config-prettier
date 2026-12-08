@@ -6,6 +6,7 @@
 // NOTE: Keep this file in sync with `./eslint.base.config.js`!
 
 const config = require("./index.js");
+const { hasBabelConflictRules } = require("./scripts/babel-conflict-rules");
 
 const includeDeprecated = !process.env.ESLINT_CONFIG_PRETTIER_NO_DEPRECATED;
 
@@ -37,6 +38,8 @@ module.exports = {
     ecmaVersion: 2018,
     sourceType: "script",
   },
+  // `@babel/eslint-plugin` 8 removed the rules that test-lint/@babel.js needs.
+  ignorePatterns: hasBabelConflictRules ? [] : ["test-lint/@babel.js"],
   env: {
     es6: true,
     node: true,
@@ -76,26 +79,44 @@ module.exports = {
     "unicorn/prefer-spread": "off",
     "unicorn/prefer-top-level-await": "off",
     "unicorn/prevent-abbreviations": "off",
-    // Force a conflict with Prettier in test-lint/@babel.js. and test-lint/babel.js.
+    // Force a conflict with Prettier in test-lint/babel.js.
     "object-curly-spacing": "off",
     "babel/object-curly-spacing": ["error", "never"],
-    "@babel/object-curly-spacing": ["error", "never"],
+    ...(hasBabelConflictRules && {
+      // Force a conflict with Prettier in test-lint/@babel.js.
+      "@babel/object-curly-spacing": ["error", "never"],
+    }),
     // removed in ESLint v9
     "valid-jsdoc": "off",
+
+    // The following rules were added to `eslint-plugin-unicorn`’s recommended
+    // config in v60. Their fixes would rename variables, restructure the code
+    // published by this package or use APIs that the Node.js versions this
+    // package still supports do not have, which is unrelated to updating
+    // dependencies. They can be adopted in a dedicated change.
+    "unicorn/consistent-boolean-name": "off",
+    "unicorn/name-replacements": "off",
+    "unicorn/no-array-sort": "off", // `Array#toSorted` needs Node.js 20+.
+    "unicorn/no-asterisk-prefix-in-documentation-comments": "off",
+    "unicorn/no-computed-property-existence-check": "off", // `Object.hasOwn` needs Node.js 16.9+.
+    "unicorn/no-for-each": "off",
+    "unicorn/prefer-await": "off",
+    "unicorn/prefer-iterator-to-array": "off", // `Iterator#toArray` needs Node.js 22+.
+    "unicorn/prefer-logical-operator-over-ternary": "off",
+    "unicorn/prefer-promise-try": "off",
+    "unicorn/require-array-sort-compare": "off",
 
     // Workaround: These rules are deprecated, but added by eslint-config-google.
     // We have to exclude them when testing the flat config, but also turn them
     // off for the linting tests to pass. It’s time to get rid of eslint-config-google
     // (their GitHub repo is archived as well).
-    ...(includeDeprecated
-      ? {}
-      : {
-          "comma-dangle": "off",
-          "max-len": "off",
-          "operator-linebreak": "off",
-          "quotes": "off",
-          "space-before-function-paren": "off",
-        }),
+    ...(!includeDeprecated && {
+      "comma-dangle": "off",
+      "max-len": "off",
+      "operator-linebreak": "off",
+      "quotes": "off",
+      "space-before-function-paren": "off",
+    }),
   },
   overrides: [
     {
@@ -110,6 +131,17 @@ module.exports = {
       files: ["test-lint/react.js", "test-lint/@stylistic__jsx.jsx"],
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
+    ...(hasBabelConflictRules
+      ? [
+          {
+            // test-lint/@babel.js covers this rule.
+            files: ["test-lint/babel.js"],
+            rules: {
+              "@babel/object-curly-spacing": "off",
+            },
+          },
+        ]
+      : []),
     {
       files: ["test-lint/flowtype.js"],
       rules: {

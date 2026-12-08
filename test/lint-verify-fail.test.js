@@ -9,6 +9,8 @@ const childProcess = require("child_process");
 const fs = require("fs");
 const path = require("path");
 
+const { hasBabelConflictRules } = require("../scripts/babel-conflict-rules");
+
 const useEslintrc = process.env.ESLINT_USE_FLAT_CONFIG === "false";
 
 const testLintFiles = fs
@@ -17,7 +19,9 @@ const testLintFiles = fs
     (name) =>
       !name.startsWith(".") &&
       // TODO: Figure out how to get flowtype running in flat config.
-      (useEslintrc || name !== "flowtype.js")
+      (useEslintrc || name !== "flowtype.js") &&
+      // `@babel/eslint-plugin` 8 has no rule that conflicts with Prettier.
+      (hasBabelConflictRules || name !== "@babel.js")
   );
 
 /**
@@ -62,13 +66,10 @@ describe("test-lint/ causes errors without eslint-config-prettier", () => {
     expect(output.length).toBe(testLintFiles.length);
   });
 
-  output.forEach((data) => {
+  for (const data of output) {
     const name = path
       .basename(data.filePath)
       .replace(/\.(?:js|jsx|ts)$|-file\.vue$/, "");
-
-    // Ignore messages that are not related to rules, for example: `Unused eslint-disable directive` which are expected
-    const ruleIds = data.messages.flatMap((message) => message.ruleId || []);
 
     // The following are ESM only without eslintrc supported now
     if (
@@ -81,8 +82,11 @@ describe("test-lint/ causes errors without eslint-config-prettier", () => {
         "unicorn",
       ].includes(name)
     ) {
-      return;
+      continue;
     }
+
+    // Ignore messages that are not related to rules, for example: `Unused eslint-disable directive` which are expected
+    const ruleIds = data.messages.flatMap((message) => message.ruleId || []);
 
     describe(name, () => {
       test("has errors", () => {
@@ -109,7 +113,7 @@ describe("test-lint/ causes errors without eslint-config-prettier", () => {
               .concat("no ruleId should not contain a slash")
           ).toEqual(["no ruleId should not contain a slash"]);
         } else if (name.startsWith("@stylistic__")) {
-          const stylisticGroup = name.split("__")[1];
+          const stylisticGroup = name.split("__", 2)[1];
           const rulePrefix = `@stylistic/${stylisticGroup}/`;
           expect(
             ruleIds
@@ -125,5 +129,5 @@ describe("test-lint/ causes errors without eslint-config-prettier", () => {
         }
       });
     });
-  });
+  }
 });

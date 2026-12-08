@@ -1,4 +1,4 @@
-/* eslint-disable quotes, @babel/object-curly-spacing */
+/* eslint-disable quotes */
 "use strict";
 
 // Prettier wants spacing between curly braces, but `babel/object-curly-spacing`
