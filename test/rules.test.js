@@ -117,11 +117,16 @@ test("there are no unknown rules", () => {
     { encoding: "utf8", shell: true }
   );
 
-  if (result.stdout) {
+  // Some packages (such as the deprecated `@stylistic/eslint-plugin-js`)
+  // print deprecation warnings to stdout, which pollutes the JSON report.
+  // ESLint always prints the report last, so only parse from there.
+  const json = result.stdout.slice(result.stdout.lastIndexOf("\n[") + 1);
+
+  if (json) {
     /**
      * @type {ESLint.LintResult[]}
      */
-    const output = JSON.parse(result.stdout);
+    const output = JSON.parse(json);
     output[0].messages.forEach(({ message }) => {
       const matched = /rule\s+'([^']+)'.*not found/.exec(message);
       const ruleName = matched?.[1];
