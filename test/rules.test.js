@@ -74,17 +74,17 @@ const testablePlugins = plugins.filter(
   (plugin) => plugin !== "@babel" || hasBabelConflictRules
 );
 
+// The plugins whose `test-lint/` file is not `<plugin>.js`.
+const TEST_LINT_FILES = {
+  "vue": "vue-file.vue",
+  "@html-eslint": "@html-eslint.html",
+  "@typescript-eslint": "@typescript-eslint.ts",
+};
+
 describe("all plugins have tests in test-lint/", () => {
   for (const plugin of testablePlugins) {
     test(plugin, () => {
-      const testFileName =
-        plugin === "vue"
-          ? "vue-file.vue"
-          : plugin === "@html-eslint"
-            ? "@html-eslint.html"
-            : plugin === "@typescript-eslint"
-              ? `${plugin}.ts`
-              : `${plugin}.js`;
+      const testFileName = TEST_LINT_FILES[plugin] ?? `${plugin}.js`;
       expect(fs.existsSync(path.join(ROOT, "test-lint", testFileName))).toBe(
         true
       );
