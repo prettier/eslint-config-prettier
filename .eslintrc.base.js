@@ -27,8 +27,9 @@ module.exports = {
             return [];
           }
           const pluginName = parts[0];
-          // The following are ESM only without eslintrc supported now
-          return ["@stylistic", "unicorn"].includes(pluginName)
+          // The following are ESM only without eslintrc supported now, and
+          // `html` is only another namespace of `@html-eslint`.
+          return ["@stylistic", "html", "unicorn"].includes(pluginName)
             ? []
             : pluginName;
         })
@@ -122,6 +123,16 @@ module.exports = {
     }),
   },
   overrides: [
+    {
+      files: ["test-lint/@html-eslint.html"],
+      extends: ["plugin:@html-eslint/recommended-legacy"],
+      parser: "@html-eslint/parser",
+      rules: {
+        // Core rules that are meaningless for – or crash on – the HTML AST.
+        "spaced-comment": "off",
+        "strict": "off",
+      },
+    },
     {
       files: ["**/*.{ts,tsx}"],
       parser: "@typescript-eslint/parser",

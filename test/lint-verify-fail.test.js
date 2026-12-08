@@ -69,7 +69,7 @@ describe("test-lint/ causes errors without eslint-config-prettier", () => {
   for (const data of output) {
     const name = path
       .basename(data.filePath)
-      .replace(/\.(?:js|jsx|ts)$|-file\.vue$/, "");
+      .replace(/\.(?:js|jsx|ts|html)$|-file\.vue$/, "");
 
     // The following are ESM only without eslintrc supported now
     if (

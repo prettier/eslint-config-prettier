@@ -930,6 +930,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@eslint/core@npm:^0.17.0":
+  version: 0.17.0
+  resolution: "@eslint/core@npm:0.17.0"
+  dependencies:
+    "@types/json-schema": "npm:^7.0.15"
+  checksum: 10c0/9a580f2246633bc752298e7440dd942ec421860d1946d0801f0423830e67887e4aeba10ab9a23d281727a978eb93d053d1922a587d502942a713607f40ed704e
+  languageName: node
+  linkType: hard
+
 "@eslint/core@npm:^1.2.1":
   version: 1.2.1
   resolution: "@eslint/core@npm:1.2.1"
@@ -956,6 +965,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@eslint/plugin-kit@npm:^0.4.1":
+  version: 0.4.1
+  resolution: "@eslint/plugin-kit@npm:0.4.1"
+  dependencies:
+    "@eslint/core": "npm:^0.17.0"
+    levn: "npm:^0.4.1"
+  checksum: 10c0/51600f78b798f172a9915dffb295e2ffb44840d583427bc732baf12ecb963eb841b253300e657da91d890f4b323d10a1bd12934bf293e3018d8bb66fdce5217b
+  languageName: node
+  linkType: hard
+
 "@eslint/plugin-kit@npm:^0.7.3":
   version: 0.7.3
   resolution: "@eslint/plugin-kit@npm:0.7.3"
@@ -963,6 +982,76 @@ __metadata:
     "@eslint/core": "npm:^1.2.1"
     levn: "npm:^0.4.1"
   checksum: 10c0/2daebaedcfbd261478e8b87dfb46d3118f48277c19eb298483ebc6f3b438e9688b86ddca13b3aeb08dfb06be00fb6073506852386aa124645c1170e7e33d140c
+  languageName: node
+  linkType: hard
+
+"@html-eslint/core@npm:^0.69.0":
+  version: 0.69.0
+  resolution: "@html-eslint/core@npm:0.69.0"
+  dependencies:
+    "@html-eslint/types": "npm:^0.69.0"
+    html-standard: "npm:^0.0.14"
+  checksum: 10c0/604369609e2c4cea3518ac3292336afb59a45e226284d39a3160c66c86a3ba5d16ba4078093bf19efee419b6272654cf1858a6f1691cbda673cc7250fb9b32e5
+  languageName: node
+  linkType: hard
+
+"@html-eslint/eslint-plugin@npm:^0.69.0":
+  version: 0.69.0
+  resolution: "@html-eslint/eslint-plugin@npm:0.69.0"
+  dependencies:
+    "@eslint/plugin-kit": "npm:^0.4.1"
+    "@html-eslint/core": "npm:^0.69.0"
+    "@html-eslint/parser": "npm:^0.69.0"
+    "@html-eslint/template-parser": "npm:^0.69.0"
+    "@html-eslint/template-syntax-parser": "npm:^0.69.0"
+    "@html-eslint/types": "npm:^0.69.0"
+    "@rviscomi/capo.js": "npm:^2.1.0"
+    html-standard: "npm:^0.0.14"
+  peerDependencies:
+    eslint: ">=8.0.0 || ^10.0.0-0"
+  checksum: 10c0/7620846fb55d9218578daf5a7164b6b6c5d57f02edd42ee85971966f4e7309e4366d489945d125e892bf531838f53aad538de7be5d65bda44a1ac0624f529fda
+  languageName: node
+  linkType: hard
+
+"@html-eslint/parser@npm:^0.69.0":
+  version: 0.69.0
+  resolution: "@html-eslint/parser@npm:0.69.0"
+  dependencies:
+    "@html-eslint/template-syntax-parser": "npm:^0.69.0"
+    "@html-eslint/types": "npm:^0.69.0"
+    css-tree: "npm:^3.1.0"
+    es-html-parser: "npm:0.3.2"
+  checksum: 10c0/82162e2df8cb25ae3174a2257e906477c420dcd8793cfedaa0f10f51a40f7bbb612a38e093aab66fdb2aa352568fb905102a6c5c78c0b09cebc13606b8f9da94
+  languageName: node
+  linkType: hard
+
+"@html-eslint/template-parser@npm:^0.69.0":
+  version: 0.69.0
+  resolution: "@html-eslint/template-parser@npm:0.69.0"
+  dependencies:
+    "@html-eslint/types": "npm:^0.69.0"
+    es-html-parser: "npm:0.3.2"
+  checksum: 10c0/919fb570425c2866f16d38b231be99d23150b5490ff1837088202a7999e2566c73c965cc18e7321e75eb14e1fb6163e4ae3ac16418c711de4517ead933244441
+  languageName: node
+  linkType: hard
+
+"@html-eslint/template-syntax-parser@npm:^0.69.0":
+  version: 0.69.0
+  resolution: "@html-eslint/template-syntax-parser@npm:0.69.0"
+  dependencies:
+    "@html-eslint/types": "npm:^0.69.0"
+  checksum: 10c0/6d291d171be127ecb7517daa5920fb38a4936cfe4ab33c551b18d9b76b5728d20f3d6194c56122b9dd2aad4de354ebf8f1e8d6abe223d054c2cee9c487e6ffb7
+  languageName: node
+  linkType: hard
+
+"@html-eslint/types@npm:^0.69.0":
+  version: 0.69.0
+  resolution: "@html-eslint/types@npm:0.69.0"
+  dependencies:
+    "@types/css-tree": "npm:^2.3.11"
+    "@types/estree": "npm:^1.0.6"
+    es-html-parser: "npm:0.3.2"
+  checksum: 10c0/3027a2c3f1fad210eabf4048a69ad75406df830011ace144b9db79207fa1de6b61c5242424d872e220d705a350822a31cd68a3137506a61217508a89198fcb3e
   languageName: node
   linkType: hard
 
@@ -1602,6 +1691,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@rviscomi/capo.js@npm:^2.1.0":
+  version: 2.3.1
+  resolution: "@rviscomi/capo.js@npm:2.3.1"
+  checksum: 10c0/71785a9afc2b87b1bc67779210bfe1fb2f93f6b2e2b9e511cab3009f03ac35d305011116f5ff55229ed9b94514c6eb63f83084ce93738a78ca52ff8de4572af6
+  languageName: node
+  linkType: hard
+
 "@sinclair/typebox@npm:^0.34.0":
   version: 0.34.52
   resolution: "@sinclair/typebox@npm:0.34.52"
@@ -1744,6 +1840,13 @@ __metadata:
   version: 2.0.3
   resolution: "@types/convert-source-map@npm:2.0.3"
   checksum: 10c0/43dd8ccad61489c245342220db74c1baf3b75586074f99609943fe1bdecf7d5dcff0acd038cb0063dd7533a90cc980101d5899afa70a638883752ad8d66de20b
+  languageName: node
+  linkType: hard
+
+"@types/css-tree@npm:^2.3.11":
+  version: 2.3.11
+  resolution: "@types/css-tree@npm:2.3.11"
+  checksum: 10c0/8f8706b3a94eabe1218da47ca067e337da37ae9ec5bedd1d695747fac4c9fc5c8fe66ba90024f8f29e590e63e9eb0121c143d7788687ff8167cd3457d1979ac1
   languageName: node
   linkType: hard
 
@@ -2374,6 +2477,13 @@ __metadata:
   bin:
     patch-package: index.js
   checksum: 10c0/8f208d3c78432deafe098a541037118e25141ca7d1282228b2d90dbf3898c94c1c6dbd82c70d69e51e1f7c5559263d04e235140d2da81fab3c7af36c35dafaf9
+  languageName: node
+  linkType: hard
+
+"@vscode/l10n@npm:^0.0.18":
+  version: 0.0.18
+  resolution: "@vscode/l10n@npm:0.0.18"
+  checksum: 10c0/d1fc797001f7d508ab3fa91175f7a50ea98516c4e47830ff2be79163cde9279279514a167a3bad15b7ab7fc243e7808d8f32d3eb41f4a7d6721d9dfdbb38d89e
   languageName: node
   linkType: hard
 
@@ -3019,6 +3129,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"css-tree@npm:^3.1.0":
+  version: 3.2.1
+  resolution: "css-tree@npm:3.2.1"
+  dependencies:
+    mdn-data: "npm:2.27.1"
+    source-map-js: "npm:^1.2.1"
+  checksum: 10c0/1f65e9ccaa56112a4706d6f003dd43d777f0dbcf848e66fd320f823192533581f8dd58daa906cb80622658332d50284d6be13b87a6ab4556cbbfe9ef535bbf7e
+  languageName: node
+  linkType: hard
+
 "data-view-buffer@npm:^1.0.2":
   version: 1.0.2
   resolution: "data-view-buffer@npm:1.0.2"
@@ -3320,6 +3440,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"es-html-parser@npm:0.3.2":
+  version: 0.3.2
+  resolution: "es-html-parser@npm:0.3.2"
+  checksum: 10c0/23159c9ab8c8566ce09615c6262f01325d1a84809739feda07526ad578de4ce108a61099e418f482b717a412b83b300f025a622b1f6dfd67891d1575dd28e220
+  languageName: node
+  linkType: hard
+
 "es-iterator-helpers@npm:^1.2.1":
   version: 1.4.0
   resolution: "es-iterator-helpers@npm:1.4.0"
@@ -3444,6 +3571,8 @@ __metadata:
     "@changesets/changelog-github": "npm:^2.0.1"
     "@changesets/cli": "npm:^3.1.0"
     "@eslint/compat": "npm:^2.1.1"
+    "@html-eslint/eslint-plugin": "npm:^0.69.0"
+    "@html-eslint/parser": "npm:^0.69.0"
     "@stylistic/eslint-plugin": "npm:^6.1.0"
     "@stylistic/eslint-plugin-js": "npm:^4.4.1"
     "@stylistic/eslint-plugin-jsx": "npm:^4.4.1"
@@ -4348,6 +4477,16 @@ __metadata:
   version: 2.0.2
   resolution: "html-escaper@npm:2.0.2"
   checksum: 10c0/208e8a12de1a6569edbb14544f4567e6ce8ecc30b9394fcaa4e7bb1e60c12a7c9a1ed27e31290817157e8626f3a4f29e76c8747030822eb84a6abb15c255f0a0
+  languageName: node
+  linkType: hard
+
+"html-standard@npm:^0.0.14":
+  version: 0.0.14
+  resolution: "html-standard@npm:0.0.14"
+  dependencies:
+    vscode-css-languageservice: "npm:^6.3.9"
+    vscode-languageserver-textdocument: "npm:^1.0.12"
+  checksum: 10c0/6f00a993a90811c7ec74fefd7d81d995693ddda65ac451e7fdbab6a4f33af757d6a78015273d174565d41685bc7663f5e16196bf6c263ed653c1ba16df7630f3
   languageName: node
   linkType: hard
 
@@ -5512,6 +5651,13 @@ __metadata:
   version: 1.1.0
   resolution: "math-intrinsics@npm:1.1.0"
   checksum: 10c0/7579ff94e899e2f76ab64491d76cf606274c874d8f2af4a442c016bd85688927fcfca157ba6bf74b08e9439dc010b248ce05b96cc7c126a354c3bae7fcb48b7f
+  languageName: node
+  linkType: hard
+
+"mdn-data@npm:2.27.1":
+  version: 2.27.1
+  resolution: "mdn-data@npm:2.27.1"
+  checksum: 10c0/eb8abf5d22e4d1e090346f5e81b67d23cef14c83940e445da5c44541ad874dc8fb9f6ca236e8258c3a489d9fb5884188a4d7d58773adb9089ac2c0b966796393
   languageName: node
   linkType: hard
 
@@ -7004,6 +7150,39 @@ __metadata:
   version: 0.5.0
   resolution: "verkit@npm:0.5.0"
   checksum: 10c0/0bad45304bd0b3d2e56e4bdb422a43863c7a86902741eb632adb104ea37e1213706e08be4eaa7b3e28f843658be56ace16081d3ed3478477a5872f94a83ef7d0
+  languageName: node
+  linkType: hard
+
+"vscode-css-languageservice@npm:^6.3.9":
+  version: 6.3.10
+  resolution: "vscode-css-languageservice@npm:6.3.10"
+  dependencies:
+    "@vscode/l10n": "npm:^0.0.18"
+    vscode-languageserver-textdocument: "npm:^1.0.12"
+    vscode-languageserver-types: "npm:3.17.5"
+    vscode-uri: "npm:^3.1.0"
+  checksum: 10c0/3f6228d85579c0306343c734716c17128757f3a6e44625deac06622fe248f05fe15da1901581aa50cb8d9539137a49d19f05dca6d13feb2e6bc9f3d9784236bd
+  languageName: node
+  linkType: hard
+
+"vscode-languageserver-textdocument@npm:^1.0.12":
+  version: 1.0.16
+  resolution: "vscode-languageserver-textdocument@npm:1.0.16"
+  checksum: 10c0/b21f9d0b6fa84856fc62eb83342f6459264c3832ce5c855a8cc85b86c8230e07ad7662dde0cfa7664c2855c62cd7926874551382aec1f075efe93f8ef697da16
+  languageName: node
+  linkType: hard
+
+"vscode-languageserver-types@npm:3.17.5":
+  version: 3.17.5
+  resolution: "vscode-languageserver-types@npm:3.17.5"
+  checksum: 10c0/1e1260de79a2cc8de3e46f2e0182cdc94a7eddab487db5a3bd4ee716f67728e685852707d72c059721ce500447be9a46764a04f0611e94e4321ffa088eef36f8
+  languageName: node
+  linkType: hard
+
+"vscode-uri@npm:^3.1.0":
+  version: 3.2.0
+  resolution: "vscode-uri@npm:3.2.0"
+  checksum: 10c0/65b4d78f2d014ee359ba36a81605bbd8a420d4c13d3fdba61b44b301ea416bf4b12637253ee72c0f30c1cd774c3649d667674c2fbf00c931667b869158f8519f
   languageName: node
   linkType: hard
 

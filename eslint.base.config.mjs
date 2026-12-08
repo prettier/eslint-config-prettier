@@ -17,6 +17,7 @@ import babelOld from "eslint-plugin-babel";
 import flowtype from "eslint-plugin-flowtype";
 import ftFlow from "eslint-plugin-ft-flow";
 import google from "eslint-config-google";
+import html from "@html-eslint/eslint-plugin";
 import prettier from "eslint-plugin-prettier/recommended";
 import react from "eslint-plugin-react";
 import unicorn from "eslint-plugin-unicorn";
@@ -79,7 +80,12 @@ export default [
     settings: eslintrcBase.settings,
   },
   ...eslintrcBase.overrides
-    .filter(({ parser, parserOptions }) => parser || parserOptions)
+    .filter(
+      ({ extends: extended, parser, parserOptions }) =>
+        // `extends` only works with eslintrc; the flat equivalent of such an
+        // override is declared below by hand (see `@html-eslint`).
+        !extended && (parser || parserOptions)
+    )
     .map(({ parser, parserOptions = {}, ...override }) => {
       const { ecmaVersion, sourceType, ...restParserOptions } = parserOptions;
       return {
@@ -152,5 +158,15 @@ export default [
   {
     files: ["test-lint/@stylistic__ts.ts"],
     ...stylisticTs.configs.all,
+  },
+  {
+    files: ["test-lint/@html-eslint.html"],
+    ...html.configs["flat/recommended"],
+    rules: {
+      ...html.configs["flat/recommended"].rules,
+      // Core rules that are meaningless for – or crash on – the HTML AST.
+      "spaced-comment": "off",
+      "strict": "off",
+    },
   },
 ];
