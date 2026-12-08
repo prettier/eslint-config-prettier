@@ -47,11 +47,19 @@ const rulesForREADME = [
   )
   .filter(({ length }) => length);
 
-exports.rulesBySeverity = rulesBySeverity;
+// Every rule that conflicts with Prettier must be turned off in `index.js`.
+// `rulesBySeverity` is derived from `index.js`, so this only catches the rules
+// that are new in `@stylistic` (they are always `"off"`, except for the
+// `@stylistic/plus` ones that have no upstream rule to inherit a severity from).
+const unlisted = Object.keys({
+  ...rulesBySeverity.off,
+  ...rulesBySeverity[0],
+}).filter((ruleName) => !Object.hasOwn(require("..").rules, ruleName));
 
 if (module === require.main) {
+  // The only output that cannot be derived from `index.js` by hand: the README
+  // fragments for the special rules.
   console.log(
-    rulesBySeverity,
     rulesForREADME.map(
       (rules) =>
         `(The following applies to ${rules
@@ -70,15 +78,10 @@ if (module === require.main) {
   );
 }
 
-// Every rule that conflicts with Prettier must be turned off in `index.js`.
-const unlisted = Object.keys({
-  ...rulesBySeverity.off,
-  ...rulesBySeverity[0],
-}).filter((ruleName) => !Object.hasOwn(require("..").rules, ruleName));
-
 require("assert/strict").deepEqual(
   unlisted,
   [],
-  `The following rules are missing from \`index.js\`: ${unlisted.join(", ")}. ` +
-    "Copy them from the output above."
+  `The following rules are missing from \`index.js\`: ${unlisted
+    .map((ruleName) => `${ruleName}: "off"`)
+    .join(", ")}`
 );
