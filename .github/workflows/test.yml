@@ -70,6 +70,12 @@ jobs:
         if: ${{ matrix.eslint != 10 }}
         run: yarn add -D eslint@${{ matrix.eslint }} eslint-plugin-unicorn@${{ matrix.unicorn || 59 }}
 
+      # `eslint-find-rules` 5 passes the `useEslintrc` option that ESLint 9.20+
+      # removed, which throws.
+      - name: Pin eslint-find-rules for ESLint ${{ matrix.eslint }}
+        if: ${{ matrix.eslint == 9 }}
+        run: yarn add -D eslint-find-rules@4
+
       # `@babel/*` 8 is ESM-only and requires Node.js >= 22.18.
       - name: Pin @babel for Node.js ${{ matrix.node }}
         if: ${{ matrix.node < 22 }}
@@ -136,6 +142,12 @@ jobs:
 
       - name: Pin ESLint ${{ matrix.eslint }}
         run: yarn add -D eslint@${{ matrix.eslint }} eslint-plugin-unicorn@${{ matrix.unicorn }}
+
+      # `eslint-find-rules` 5 passes the `useEslintrc` option that ESLint 9.20+
+      # removed, which throws.
+      - name: Pin eslint-find-rules for ESLint ${{ matrix.eslint }}
+        if: ${{ matrix.eslint == 9 }}
+        run: yarn add -D eslint-find-rules@4
 
       - name: Flat config checks
         run: yarn test:with-env

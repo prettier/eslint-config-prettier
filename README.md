@@ -873,7 +873,7 @@ When you’re done, run `npm test` to verify that you got it all right. It runs 
   - That the CLI works.
 - `"test:cli-sanity"` and `"test:cli-sanity-warning"` are sanity checks for the CLI.
 
-`npm test` only covers flat config. To test the eslintrc config as well, install an ESLint version that still supports it (ESLint ≤ 9) and run `npm run test:eslintrc`, which runs the same scripts with `ESLINT_USE_FLAT_CONFIG=false`.
+`npm test` only covers flat config. To test the eslintrc config as well, install an ESLint version that still supports it (ESLint ≤ 9) and run `npm run test:eslintrc`, which runs the same scripts with `ESLINT_USE_FLAT_CONFIG=false`. With ESLint ≥ 9.20 you also need `eslint-find-rules@4`, which the CI jobs that downgrade ESLint pin as well.
 
 ## License
 
