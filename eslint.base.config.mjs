@@ -162,6 +162,7 @@ export default [
     ...html.configs["flat/recommended"],
     rules: {
       ...html.configs["flat/recommended"].rules,
+      // Core rules that are meaningless for – or crash on – the HTML AST.
       "spaced-comment": "off",
       "strict": "off",
     },

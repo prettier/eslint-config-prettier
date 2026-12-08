@@ -127,6 +127,7 @@ module.exports = {
       extends: ["plugin:@html-eslint/recommended-legacy"],
       parser: "@html-eslint/parser",
       rules: {
+        // Core rules that are meaningless for – or crash on – the HTML AST.
         "spaced-comment": "off",
         "strict": "off",
       },

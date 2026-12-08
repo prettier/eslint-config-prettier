@@ -76,9 +76,9 @@ const testablePlugins = plugins.filter(
 
 // The plugins whose `test-lint/` file is not `<plugin>.js`.
 const TEST_LINT_FILES = {
-  "vue": "vue-file.vue",
   "@html-eslint": "@html-eslint.html",
   "@typescript-eslint": "@typescript-eslint.ts",
+  "vue": "vue-file.vue",
 };
 
 describe("all plugins have tests in test-lint/", () => {
