@@ -123,6 +123,15 @@ module.exports = {
   },
   overrides: [
     {
+      files: ["test-lint/@html-eslint.html"],
+      extends: ["plugin:@html-eslint/recommended-legacy"],
+      parser: "@html-eslint/parser",
+      rules: {
+        "spaced-comment": "off",
+        "strict": "off",
+      },
+    },
+    {
       files: ["**/*.{ts,tsx}"],
       parser: "@typescript-eslint/parser",
     },

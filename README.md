@@ -69,6 +69,7 @@ If none of the rules enabled by your other configs and plugins conflict with Pre
 eslint-config-prettier not only turns off _core_ rules, but also some from these plugins automatically:
 
 - [@babel/eslint-plugin]
+- [@html-eslint/eslint-plugin]
 - [@stylistic/eslint-plugin]
 - [@typescript-eslint/eslint-plugin]
 - [eslint-plugin-babel]
@@ -882,6 +883,7 @@ CI also runs `npm run test:stylistic`, which checks that every `@stylistic` rule
 [MIT](LICENSE).
 
 [@babel/eslint-plugin]: https://github.com/babel/babel/tree/main/eslint/babel-eslint-plugin
+[@html-eslint/eslint-plugin]: https://github.com/yeonjuan/html-eslint
 [@stylistic/eslint-plugin]: https://github.com/eslint-stylistic/eslint-stylistic
 [@stylistic/lines-around-comment]: https://eslint.style/rules/default/lines-around-comment
 [@stylistic/js/lines-around-comment]: https://eslint.style/rules/js/lines-around-comment

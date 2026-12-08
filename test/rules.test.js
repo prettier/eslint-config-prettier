@@ -80,9 +80,11 @@ describe("all plugins have tests in test-lint/", () => {
       const testFileName =
         plugin === "vue"
           ? "vue-file.vue"
-          : plugin === "@typescript-eslint"
-            ? `${plugin}.ts`
-            : `${plugin}.js`;
+          : plugin === "@html-eslint"
+            ? "@html-eslint.html"
+            : plugin === "@typescript-eslint"
+              ? `${plugin}.ts`
+              : `${plugin}.js`;
       expect(fs.existsSync(path.join(ROOT, "test-lint", testFileName))).toBe(
         true
       );
