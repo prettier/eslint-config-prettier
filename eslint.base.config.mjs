@@ -80,10 +80,12 @@ export default [
     settings: eslintrcBase.settings,
   },
   ...eslintrcBase.overrides
-    // `extends` only works with eslintrc; the flat equivalent of such an
-    // override is declared below by hand (see `@html-eslint`).
-    .filter(({ extends: extended }) => !extended)
-    .filter(({ parser, parserOptions }) => parser || parserOptions)
+    .filter(
+      ({ extends: extended, parser, parserOptions }) =>
+        // `extends` only works with eslintrc; the flat equivalent of such an
+        // override is declared below by hand (see `@html-eslint`).
+        !extended && (parser || parserOptions)
+    )
     .map(({ parser, parserOptions = {}, ...override }) => {
       const { ecmaVersion, sourceType, ...restParserOptions } = parserOptions;
       return {
