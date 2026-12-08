@@ -66,7 +66,7 @@ describe("test-lint/ causes errors without eslint-config-prettier", () => {
     expect(output.length).toBe(testLintFiles.length);
   });
 
-  for (const data of output) {
+  output.forEach((data) => {
     const name = path
       .basename(data.filePath)
       .replace(/\.(?:js|jsx|ts)$|-file\.vue$/, "");
@@ -82,7 +82,7 @@ describe("test-lint/ causes errors without eslint-config-prettier", () => {
         "unicorn",
       ].includes(name)
     ) {
-      continue;
+      return;
     }
 
     // Ignore messages that are not related to rules, for example: `Unused eslint-disable directive` which are expected
@@ -129,5 +129,5 @@ describe("test-lint/ causes errors without eslint-config-prettier", () => {
         }
       });
     });
-  }
+  });
 });

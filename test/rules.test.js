@@ -22,6 +22,14 @@ const plugins = [
   ),
 ];
 
+// The rules of the following plugins are unknown to the installed versions.
+// The parenthesized plugins are ESM only without eslintrc support now, and
+// `@babel/eslint-plugin` 8 removed the `@babel/*` rules that `index.js` keeps
+// for users on v7.
+const unknownRuleAllowlist = hasBabelConflictRules
+  ? /^(@stylistic|@typescript-eslint|unicorn)\//
+  : /^(@babel|@stylistic|@typescript-eslint|unicorn)\//;
+
 beforeAll(() => {
   createTestConfigDir();
 });
@@ -60,24 +68,26 @@ function createTestConfigDir() {
   }
 }
 
+// `@babel/eslint-plugin` 8 removed the rules that `index.js` still lists for
+// users on v7, so there is no `@babel` rule left to test.
+const testablePlugins = plugins.filter(
+  (plugin) => plugin !== "@babel" || hasBabelConflictRules
+);
+
 describe("all plugins have tests in test-lint/", () => {
-  plugins
-    // `@babel/eslint-plugin` 8 removed the rules that `index.js` still lists for
-    // users on v7, so there is no `@babel` rule left to test.
-    .filter((plugin) => plugin !== "@babel" || hasBabelConflictRules)
-    .forEach((plugin) => {
-      test(plugin, () => {
-        const testFileName =
-          plugin === "vue"
-            ? "vue-file.vue"
-            : plugin === "@typescript-eslint"
-              ? `${plugin}.ts`
-              : `${plugin}.js`;
-        expect(fs.existsSync(path.join(ROOT, "test-lint", testFileName))).toBe(
-          true
-        );
-      });
+  testablePlugins.forEach((plugin) => {
+    test(plugin, () => {
+      const testFileName =
+        plugin === "vue"
+          ? "vue-file.vue"
+          : plugin === "@typescript-eslint"
+            ? `${plugin}.ts`
+            : `${plugin}.js`;
+      expect(fs.existsSync(path.join(ROOT, "test-lint", testFileName))).toBe(
+        true
+      );
     });
+  });
 });
 
 describe("all plugins are mentioned in the README", () => {
@@ -107,11 +117,11 @@ describe("all special rules are mentioned in the README", () => {
 });
 
 describe('all rules are set to "off" or 0', () => {
-  for (const [name, value] of Object.entries(config.rules)) {
+  Object.entries(config.rules).forEach(([name, value]) => {
     test(name, () => {
       expect(value === "off" || value === 0).toBe(true);
     });
-  }
+  });
 });
 
 test("there are no unknown rules", () => {
@@ -152,9 +162,9 @@ test("there are no unknown rules", () => {
   }
 });
 
-// `eslint-find-rules` (pinned in `.renovaterc`) does not support ESLint 10,
-// which removed the `useEslintrc` option. The eslintrc test runs keep covering
-// this on the CI jobs that downgrade ESLint to 8/9.
+// `eslint-find-rules` does not support ESLint 10, which removed the
+// `useEslintrc` option. The CI jobs that downgrade ESLint to 8/9 (and pin
+// `eslint-find-rules@4` where needed) keep covering this.
 const testDeprecatedRules =
   Number(require("eslint/package.json").version.split(".", 1)[0]) < 10
     ? test

@@ -122,8 +122,6 @@ jobs:
         include:
           # `eslint-plugin-unicorn` 59 uses ESLint 9 APIs.
           - { eslint: 8, unicorn: 56 }
-          - { eslint: 9, unicorn: 59 }
-          - { eslint: 10, unicorn: 59 }
 
     steps:
       - name: Checkout Repo
@@ -141,7 +139,8 @@ jobs:
         run: yarn --immutable
 
       - name: Pin ESLint ${{ matrix.eslint }}
-        run: yarn add -D eslint@${{ matrix.eslint }} eslint-plugin-unicorn@${{ matrix.unicorn }}
+        if: ${{ matrix.eslint != 10 }}
+        run: yarn add -D eslint@${{ matrix.eslint }} eslint-plugin-unicorn@${{ matrix.unicorn || 59 }}
 
       # `eslint-find-rules` 5 passes the `useEslintrc` option that ESLint 9.20+
       # removed, which throws.
