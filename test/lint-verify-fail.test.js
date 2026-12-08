@@ -1,5 +1,10 @@
 "use strict";
 
+/**
+ * @import { SpawnSyncReturns } from 'child_process'
+ * @import { ESLint } from 'eslint'
+ */
+
 const childProcess = require("child_process");
 const fs = require("fs");
 const path = require("path");
@@ -15,9 +20,17 @@ const testLintFiles = fs
       (useEslintrc || name !== "flowtype.js")
   );
 
+/**
+ * @param {SpawnSyncReturns<string>} result
+ * @returns {ESLint.LintResult[]}
+ */
 function parseJson(result) {
+  // Some packages (such as the deprecated `@stylistic/eslint-plugin-js`)
+  // print deprecation warnings to stdout, which pollutes the JSON report.
+  // ESLint always prints the report last, so only parse from there.
+  const json = result.stdout.slice(result.stdout.lastIndexOf("\n[") + 1);
   try {
-    return JSON.parse(result.stdout);
+    return JSON.parse(json);
   } catch (error) {
     throw new SyntaxError(
       `
