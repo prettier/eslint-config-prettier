@@ -1,5 +1,21 @@
 # eslint-config-prettier
 
+## 10.2.0
+
+### Minor Changes
+
+- [#390](https://github.com/prettier/eslint-config-prettier/pull/390) [`f71f1e5`](https://github.com/prettier/eslint-config-prettier/commit/f71f1e5752dafa421472f378c230a6fa429dc7e1) Thanks [@SHANNWD](https://github.com/SHANNWD)! - Turn off the `@html-eslint` rules that conflict with Prettier, under both the `@html-eslint/*` and the `html/*` namespaces: `attrs-newline`, `class-spacing`, `element-newline`, `indent`, `no-extra-spacing-attrs`, `no-extra-spacing-tags`, `no-extra-spacing-text`, `no-multiple-empty-lines`, `no-trailing-spaces` and `quotes`.
+
+- [#389](https://github.com/prettier/eslint-config-prettier/pull/389) [`fe07f01`](https://github.com/prettier/eslint-config-prettier/commit/fe07f01aa5164d37e8b213c9051f377e9561c242) Thanks [@SHANNWD](https://github.com/SHANNWD)! - Add eslint-plugin-ft-flow rules
+
+- [#386](https://github.com/prettier/eslint-config-prettier/pull/386) [`d7f81c4`](https://github.com/prettier/eslint-config-prettier/commit/d7f81c4e134b17f72025c7ce7ae0ea048e753a70) Thanks [@yushuosun](https://github.com/yushuosun)! - Turn off the formatting-only padding rules from `@vitest/eslint-plugin` that conflict with Prettier, under both the `vitest/*` (flat config) and `@vitest/*` (eslintrc) namespaces: `padding-around-after-all-blocks`, `padding-around-after-each-blocks`, `padding-around-all`, `padding-around-before-all-blocks`, `padding-around-before-each-blocks`, `padding-around-describe-blocks`, `padding-around-expect-groups` and `padding-around-test-blocks`.
+
+### Patch Changes
+
+- [#338](https://github.com/prettier/eslint-config-prettier/pull/338) [`b44170e`](https://github.com/prettier/eslint-config-prettier/commit/b44170ee699a1eb08a7f5b4d7bda52d44ab26b7d) Thanks [@renovate](https://github.com/apps/renovate)! - Fix the CLI helper tool crashing on ESLint 10 when `ESLINT_USE_FLAT_CONFIG=true` is set. ESLint 10 removed the `FlatESLint` export, since `ESLint` always uses flat config there.
+
+- [#338](https://github.com/prettier/eslint-config-prettier/pull/338) [`b44170e`](https://github.com/prettier/eslint-config-prettier/commit/b44170ee699a1eb08a7f5b4d7bda52d44ab26b7d) Thanks [@renovate](https://github.com/apps/renovate)! - Turn off the `@stylistic` rules that were missing from the list: `@stylistic/curly-newline`, `@stylistic/jsx/jsx-newline`, `@stylistic/jsx/jsx-one-expression-per-line`, `@stylistic/jsx/jsx-props-no-multi-spaces`, `@stylistic/jsx/jsx-tag-spacing`, `@stylistic/jsx/jsx-wrap-multilines`, and the whole `@stylistic/plus/*` namespace.
+
 ## 10.1.9
 
 ### Patch Changes
