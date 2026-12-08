@@ -112,6 +112,7 @@ exports.rules = {
   "@stylistic/jsx-props-no-multi-spaces": "off",
   "@stylistic/jsx-tag-spacing": "off",
   "@stylistic/jsx-wrap-multilines": "off",
+  "@stylistic/curly-newline": "off",
   "@stylistic/indent-binary-ops": "off",
   "@stylistic/type-generic-spacing": "off",
   "@stylistic/type-named-tuple-spacing": "off",
