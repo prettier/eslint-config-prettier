@@ -103,8 +103,10 @@ module.exports = {
     "unicorn/prefer-await": "off",
     "unicorn/prefer-iterator-to-array": "off", // `Iterator#toArray` needs Node.js 22+.
     "unicorn/prefer-promise-try": "off",
-    // Sorts rule names (strings), where the default order is correct and
-    // deterministic, while the suggested `localeCompare` depends on the ICU data.
+    // The only `sort()` here sorts rule names (strings): the default order is
+    // correct and deterministic, `a - b` would compare `NaN` and leave the array
+    // unsorted, and `localeCompare` would depend on the ICU data. A manual string
+    // comparator is rejected by `unicorn/prefer-simple-sort-comparator`.
     "unicorn/require-array-sort-compare": "off",
 
     // Workaround: These rules are deprecated, but added by eslint-config-google.
