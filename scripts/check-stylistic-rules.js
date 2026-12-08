@@ -1,8 +1,9 @@
 "use strict";
 
 const { deepEqual, strictEqual } = require("assert/strict");
+const { readFileSync } = require("fs");
 
-const { rules } = require("..");
+const config = require("..");
 
 const getRules = (postfix) =>
   Object.keys(require(`@stylistic/eslint-plugin${postfix}`).rules);
@@ -29,30 +30,60 @@ strictEqual(
 // `index.js`. The severity of a rule is inherited from the core/plugin rule it
 // wraps, except for `@stylistic/plus`, whose rules have no upstream equivalent
 // and are therefore always turned off.
-const unlisted = [];
+const rulesBySeverity = {};
 for (const delimiter of ["", "/"])
-  for (const { stylisticPlugin, externalPlugin, rules: pluginRules } of plugins)
-    for (const rule of pluginRules) {
+  for (const { stylisticPlugin, externalPlugin, rules } of plugins)
+    for (const rule of rules) {
       const severity =
         stylisticPlugin === "plus"
           ? "off"
-          : rules[
+          : config.rules[
               externalPlugin +
                 rule.replace(/^(func)tion(-call-spacing$)/, "$1$2")
             ];
-
-      if (severity !== "off" && severity !== 0) {
-        continue;
-      }
-
-      const ruleName = `@stylistic/${delimiter && stylisticPlugin + delimiter}${rule}`;
-      if (!Object.hasOwn(rules, ruleName)) {
-        unlisted.push(`${ruleName}: "off"`);
-      }
+      (rulesBySeverity[severity] ??= {})[
+        `@stylistic/${delimiter && stylisticPlugin + delimiter}${rule}`
+      ] = severity;
     }
+
+const unlisted = Object.keys({
+  ...rulesBySeverity.off,
+  ...rulesBySeverity[0],
+}).filter((ruleName) => !Object.hasOwn(config.rules, ruleName));
 
 deepEqual(
   unlisted,
   [],
-  `The following rules are missing from \`index.js\`: ${unlisted.join(", ")}`
+  `The following rules are missing from \`index.js\`: ${unlisted
+    .map((ruleName) => `${ruleName}: "off"`)
+    .join(", ")}`
+);
+
+// The special rules need a link definition and a caveat in the README.
+const readme = readFileSync(`${__dirname}/../README.md`, "utf8");
+const readmeCaveats = readme
+  .split("\n")
+  .filter((line) => line.startsWith("(The following applies to"));
+
+const missingFromReadme = [];
+const specialRules = Object.keys(rulesBySeverity[0]);
+for (const ruleName of specialRules) {
+  const ruleWithoutPrefix = ruleName.replace("@stylistic/", "");
+  const link = `[${ruleName}]: https://eslint.style/rules/${
+    ruleWithoutPrefix.includes("/") ? "" : "default/"
+  }${ruleWithoutPrefix}`;
+
+  if (!readme.includes(link)) {
+    missingFromReadme.push(link);
+  }
+
+  if (readmeCaveats.every((line) => !line.includes(`[${ruleName}]`))) {
+    missingFromReadme.push(`“The following applies to … [${ruleName}] …”`);
+  }
+}
+
+deepEqual(
+  missingFromReadme,
+  [],
+  `The following are missing from \`README.md\`: ${missingFromReadme.join(", ")}`
 );
