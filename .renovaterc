@@ -7,5 +7,35 @@
     "eslint-find-rules",
     "eslint-plugin-standard",
     "yarn"
+  ],
+  "packageRules": [
+    {
+      "description": "@typescript-eslint only supports `typescript >=4.8.4 <6.1.0` for now",
+      "matchDepNames": [
+        "typescript"
+      ],
+      "allowedVersions": "<6.1.0"
+    },
+    {
+      "description": "ESLint 10 removed the eslintrc config system, which `index.js` still supports, and eslint-plugin-react/eslint-plugin-ft-flow do not support ESLint 10 yet",
+      "matchDepNames": [
+        "eslint"
+      ],
+      "allowedVersions": "<10.0.0"
+    },
+    {
+      "description": "@babel 8 is ESM-only and requires Node.js >= 22.18, while this project still tests Node.js 16/18/20",
+      "matchPackageNames": [
+        "/^@babel\\//"
+      ],
+      "allowedVersions": "<8.0.0"
+    },
+    {
+      "description": "eslint-plugin-unicorn >= 60 requires ESLint >= 10.4",
+      "matchDepNames": [
+        "eslint-plugin-unicorn"
+      ],
+      "allowedVersions": "<60.0.0"
+    }
   ]
 }
