@@ -10,13 +10,6 @@
   ],
   "packageRules": [
     {
-      "description": "@typescript-eslint only supports `typescript >=4.8.4 <6.1.0` for now",
-      "matchDepNames": [
-        "typescript"
-      ],
-      "allowedVersions": "<6.1.0"
-    },
-    {
       "description": "ESLint 10 removed the eslintrc config system, which `index.js` still supports, and eslint-plugin-react/eslint-plugin-ft-flow do not support ESLint 10 yet",
       "matchDepNames": [
         "eslint"
