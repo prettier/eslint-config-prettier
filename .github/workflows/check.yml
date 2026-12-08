@@ -37,5 +37,8 @@ jobs:
       - name: ESLint - flat
         run: yarn test:eslint
 
+      - name: Stylistic rules are in sync
+        run: yarn test:stylistic
+
       - name: Prettier
         run: yarn prettier --check .

@@ -47,21 +47,38 @@ const rulesForREADME = [
   )
   .filter(({ length }) => length);
 
-console.log(
-  rulesBySeverity,
-  rulesForREADME.map(
-    (rules) =>
-      `(The following applies to ${rules
-        .map((rule) => `[${rule}]`)
-        .join(`${rules.length == 2 ? " and" : ","} `)} as well.)`
-  ),
-  rulesForREADME
-    .flat()
-    .map((rule) => {
-      const ruleWithoutPrefix = rule.replace("@stylistic/", "");
-      return `[${rule}]: https://eslint.style/rules/${
-        ruleWithoutPrefix.includes("/") ? "" : "default/"
-      }${ruleWithoutPrefix}`;
-    })
-    .join("\n")
+exports.rulesBySeverity = rulesBySeverity;
+
+if (module === require.main) {
+  console.log(
+    rulesBySeverity,
+    rulesForREADME.map(
+      (rules) =>
+        `(The following applies to ${rules
+          .map((rule) => `[${rule}]`)
+          .join(`${rules.length == 2 ? " and" : ","} `)} as well.)`
+    ),
+    rulesForREADME
+      .flat()
+      .map((rule) => {
+        const ruleWithoutPrefix = rule.replace("@stylistic/", "");
+        return `[${rule}]: https://eslint.style/rules/${
+          ruleWithoutPrefix.includes("/") ? "" : "default/"
+        }${ruleWithoutPrefix}`;
+      })
+      .join("\n")
+  );
+}
+
+// Every rule that conflicts with Prettier must be turned off in `index.js`.
+const unlisted = Object.keys({
+  ...rulesBySeverity.off,
+  ...rulesBySeverity[0],
+}).filter((ruleName) => !Object.hasOwn(require("..").rules, ruleName));
+
+require("assert/strict").deepEqual(
+  unlisted,
+  [],
+  `The following rules are missing from \`index.js\`: ${unlisted.join(", ")}. ` +
+    "Copy them from the output above."
 );
