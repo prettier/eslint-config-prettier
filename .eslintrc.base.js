@@ -27,8 +27,9 @@ module.exports = {
             return [];
           }
           const pluginName = parts[0];
-          // The following are ESM only without eslintrc supported now
-          return ["@stylistic", "unicorn"].includes(pluginName)
+          // The following are ESM only without eslintrc supported now, and
+          // `html` is only another namespace of `@html-eslint`.
+          return ["@stylistic", "html", "unicorn"].includes(pluginName)
             ? []
             : pluginName;
         })

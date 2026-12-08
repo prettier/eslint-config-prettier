@@ -13,22 +13,32 @@ const { hasBabelConflictRules } = require("../scripts/babel-conflict-rules");
 const ROOT = path.join(__dirname, "..");
 const TEST_CONFIG_DIR = path.join(ROOT, "test-config");
 
+// `@html-eslint/eslint-plugin` exposes the same rules under both the
+// `@html-eslint` and the `html` namespaces.
+const PLUGIN_ALIASES = { html: "@html-eslint" };
+
 const plugins = [
   ...new Set(
     Object.keys(config.rules).map((ruleName) => {
       const parts = ruleName.split("/");
-      return parts.length > 1 ? parts[0] : "core";
+      return parts.length > 1 ? (PLUGIN_ALIASES[parts[0]] ?? parts[0]) : "core";
     })
   ),
 ];
 
-// The rules of the following plugins are unknown to the installed versions.
-// The parenthesized plugins are ESM only without eslintrc support now, and
+// The rules of the following plugins are unknown to the installed versions:
+// the parenthesized ones are ESM only without eslintrc support now, `html` is
+// another namespace of `@html-eslint` that eslintrc cannot resolve, and
 // `@babel/eslint-plugin` 8 removed the `@babel/*` rules that `index.js` keeps
 // for users on v7.
-const unknownRuleAllowlist = hasBabelConflictRules
-  ? /^(@stylistic|@typescript-eslint|unicorn)\//
-  : /^(@babel|@stylistic|@typescript-eslint|unicorn)\//;
+const unknownRulePrefixes = [
+  "@stylistic",
+  "@typescript-eslint",
+  "html",
+  "unicorn",
+];
+if (!hasBabelConflictRules) unknownRulePrefixes.push("@babel");
+const unknownRuleAllowlist = new RegExp(`^(${unknownRulePrefixes.join("|")})/`);
 
 beforeAll(() => {
   createTestConfigDir();
