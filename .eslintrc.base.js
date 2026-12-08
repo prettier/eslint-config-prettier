@@ -90,21 +90,20 @@ module.exports = {
     "valid-jsdoc": "off",
 
     // The following rules were added to `eslint-plugin-unicorn`’s recommended
-    // config in v60. Their fixes would rename variables, restructure the code
-    // published by this package or use APIs that the Node.js versions this
-    // package still supports do not have, which is unrelated to updating
-    // dependencies. They can be adopted in a dedicated change.
+    // config in v60. Their fixes would rename variables, rewrite comments,
+    // restructure the code published by this package or use APIs that the
+    // Node.js versions this package still supports do not have, which is
+    // unrelated to updating dependencies. They can be adopted in a dedicated
+    // change.
     "unicorn/consistent-boolean-name": "off",
     "unicorn/name-replacements": "off",
     "unicorn/no-array-sort": "off", // `Array#toSorted` needs Node.js 20+.
     "unicorn/no-asterisk-prefix-in-documentation-comments": "off",
     "unicorn/no-computed-property-existence-check": "off", // `Object.hasOwn` needs Node.js 16.9+.
-    "unicorn/no-for-each": "off",
     "unicorn/prefer-await": "off",
     "unicorn/prefer-iterator-to-array": "off", // `Iterator#toArray` needs Node.js 22+.
-    "unicorn/prefer-logical-operator-over-ternary": "off",
     "unicorn/prefer-promise-try": "off",
-    "unicorn/require-array-sort-compare": "off",
+    "unicorn/require-array-sort-compare": "off", // Its fixes change the printed rule order.
 
     // Workaround: These rules are deprecated, but added by eslint-config-google.
     // We have to exclude them when testing the flat config, but also turn them

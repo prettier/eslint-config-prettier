@@ -75,7 +75,7 @@ const testablePlugins = plugins.filter(
 );
 
 describe("all plugins have tests in test-lint/", () => {
-  testablePlugins.forEach((plugin) => {
+  for (const plugin of testablePlugins) {
     test(plugin, () => {
       const testFileName =
         plugin === "vue"
@@ -87,20 +87,19 @@ describe("all plugins have tests in test-lint/", () => {
         true
       );
     });
-  });
+  }
 });
 
 describe("all plugins are mentioned in the README", () => {
   const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
-  plugins
-    .filter((plugin) => plugin !== "core")
-    .forEach((plugin) => {
-      test(plugin, () => {
-        expect(readme).toMatch(
-          plugin.startsWith("@") ? plugin : `eslint-plugin-${plugin}`
-        );
-      });
+  const readmePlugins = plugins.filter((plugin) => plugin !== "core");
+  for (const plugin of readmePlugins) {
+    test(plugin, () => {
+      expect(readme).toMatch(
+        plugin.startsWith("@") ? plugin : `eslint-plugin-${plugin}`
+      );
     });
+  }
 });
 
 describe("all special rules are mentioned in the README", () => {
@@ -109,19 +108,19 @@ describe("all special rules are mentioned in the README", () => {
     (name) => config.rules[name] === 0
   );
 
-  specialRuleNames.forEach((name) => {
+  for (const name of specialRuleNames) {
     test(name, () => {
       expect(readme).toMatch(name);
     });
-  });
+  }
 });
 
 describe('all rules are set to "off" or 0', () => {
-  Object.entries(config.rules).forEach(([name, value]) => {
+  for (const [name, value] of Object.entries(config.rules)) {
     test(name, () => {
       expect(value === "off" || value === 0).toBe(true);
     });
-  });
+  }
 });
 
 test("there are no unknown rules", () => {
@@ -142,21 +141,14 @@ test("there are no unknown rules", () => {
      * @type {ESLint.LintResult[]}
      */
     const output = JSON.parse(json);
-    output[0].messages.forEach(({ message }) => {
+    const { messages } = output[0];
+    for (const { message } of messages) {
       const matched = /rule\s+'([^']+)'.*not found/.exec(message);
       const ruleName = matched?.[1];
       expect(
-        ruleName == null ||
-          !useEslintrc ||
-          // The following are ESM only without eslintrc supported now, and
-          // `@babel/eslint-plugin` 8 removed the `@babel/*` rules that
-          // `index.js` keeps for users on v7.
-          (hasBabelConflictRules
-            ? /^(@stylistic|@typescript-eslint|unicorn)\//
-            : /^(@babel|@stylistic|@typescript-eslint|unicorn)\//
-          ).exec(ruleName) != null
+        ruleName == null || !useEslintrc || unknownRuleAllowlist.test(ruleName)
       ).toBe(true);
-    });
+    }
   } else {
     expect(result.stderr).not.toMatch(/rule\s+'[^']+'.*not found/);
   }
