@@ -103,7 +103,9 @@ module.exports = {
     "unicorn/prefer-await": "off",
     "unicorn/prefer-iterator-to-array": "off", // `Iterator#toArray` needs Node.js 22+.
     "unicorn/prefer-promise-try": "off",
-    "unicorn/require-array-sort-compare": "off", // Its fixes change the printed rule order.
+    // Sorts rule names (strings), where the default order is correct and
+    // deterministic, while the suggested `localeCompare` depends on the ICU data.
+    "unicorn/require-array-sort-compare": "off",
 
     // Workaround: These rules are deprecated, but added by eslint-config-google.
     // We have to exclude them when testing the flat config, but also turn them
