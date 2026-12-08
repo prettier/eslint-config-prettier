@@ -48,6 +48,7 @@
   ],
   "scripts": {
     "format": "prettier --write .",
+    "generate-stylistic": "node scripts/generate-stylistic.js",
     "prepack": "clean-pkg-json",
     "prepare": "patch-package && yarn-berry-deduplicate || exit 0",
     "release": "changeset publish",

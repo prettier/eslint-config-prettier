@@ -38,9 +38,9 @@ for (const delimiter of ["", "/"])
     }
 
 const rulesForREADME = [
-  ...String(require("fs").readFileSync(`${__dirname}/../README.md`)).matchAll(
-    /### \[(.+)]/g
-  ),
+  ...require("fs")
+    .readFileSync(`${__dirname}/../README.md`, "utf8")
+    .matchAll(/### \[(.+)]/g),
 ]
   .map(([, base]) =>
     Object.keys(rulesBySeverity[0]).filter((rule) => rule.endsWith(`/${base}`))
