@@ -20,6 +20,8 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     strategy:
+      fail-fast: false
+
       matrix:
         os:
           - macOS-latest
@@ -34,7 +36,17 @@ jobs:
           - 22
           - 24
           - 26
-      fail-fast: false
+        include:
+          # The newest ESLint version that each Node.js version can run, which
+          # is also the only version that can test the eslintrc config system:
+          # ESLint 10 removed it. `eslint-plugin-unicorn` 59 uses ESLint 9
+          # APIs, so ESLint 8 needs 56.
+          - { node: 16, eslint: 8, unicorn: 56 }
+          - { node: 18, eslint: 8, unicorn: 56 }
+          - { node: 20, eslint: 9 }
+          - { node: 22, eslint: 10 }
+          - { node: 24, eslint: 10 }
+          - { node: 26, eslint: 10 }
 
     env:
       YARN_IGNORE_NODE: 1
@@ -54,25 +66,19 @@ jobs:
       - name: Install Dependencies
         run: yarn --immutable
 
-      # ESLint 10 removed the eslintrc config system, so the eslintrc tests
-      # need an older ESLint. `eslint-plugin-unicorn` 59 supports ESLint 9+.
-      - name: Downgrade for Node 20
-        if: ${{ matrix.node == 20 }}
-        run: yarn add -D eslint@9
-
-      - name: Downgrade for Node ${{ matrix.node }}
-        if: ${{ matrix.node < 20 }}
-        run: yarn add -D eslint@8 eslint-plugin-unicorn@56
+      - name: Pin ESLint ${{ matrix.eslint }}
+        if: ${{ matrix.eslint != 10 }}
+        run: yarn add -D eslint@${{ matrix.eslint }} eslint-plugin-unicorn@${{ matrix.unicorn || 59 }}
 
       # `vue-eslint-parser`/`eslint-plugin-vue` 10.x need Node.js 18.18+,
       # `vue-eslint-parser` 10.2+ uses `Array.prototype.findLastIndex` and
       # `jest` 30 uses `os.availableParallelism` (Node.js 18.14+).
-      - name: Downgrade more packages for Node ${{ matrix.node }}
+      - name: Pin Vue tooling and Jest for Node.js 16
         if: ${{ matrix.node == 16 }}
         run: yarn add -D eslint-plugin-vue@9 vue-eslint-parser@9 jest@29
 
       - name: ESLint - eslintrc
-        if: ${{ matrix.node == 20 }}
+        if: ${{ matrix.eslint == 9 }}
         run: yarn test:eslint
         env:
           ESLINT_USE_FLAT_CONFIG: "false"
@@ -83,7 +89,7 @@ jobs:
           ESLINT_CONFIG_PRETTIER_NO_DEPRECATED: "true"
 
       - name: Jest - eslintrc
-        if: ${{ matrix.node < 22 }}
+        if: ${{ matrix.eslint != 10 }}
         run: yarn test:jest
         env:
           ESLINT_USE_FLAT_CONFIG: "false"
@@ -92,7 +98,7 @@ jobs:
         run: yarn test:cli-sanity
 
       - name: CLI sanity - eslintrc
-        if: ${{ matrix.node < 22 }}
+        if: ${{ matrix.eslint != 10 }}
         run: yarn test:cli-sanity
         env:
           ESLINT_USE_FLAT_CONFIG: "false"
@@ -101,14 +107,16 @@ jobs:
         run: yarn test:cli-sanity-warning
 
       - name: CLI sanity warning - eslintrc
-        if: ${{ matrix.node < 22 }}
+        if: ${{ matrix.eslint != 10 }}
         run: yarn test:cli-sanity-warning
         env:
           ESLINT_USE_FLAT_CONFIG: "false"
 
-  # Pins the ESLint version independently of Node.js, so a version regression
-  # can be attributed to ESLint instead of Node.js. Node.js 22 satisfies the
-  # engine requirements of every ESLint version below.
+  # Pins the ESLint version independently of Node.js, so that a regression can
+  # be attributed to ESLint instead of Node.js, and so that the eslintrc config
+  # keeps being tested even if the old Node.js versions are dropped. Node.js 22
+  # is the oldest still supported Node.js version that runs all ESLint versions
+  # below (ESLint 10 needs `^20.19 || ^22.13 || >=24`, and Node.js 20 is EOL).
   eslint:
     name: Test with ESLint ${{ matrix.eslint }}
 
@@ -122,6 +130,11 @@ jobs:
           - 8
           - 9
           - 10
+        include:
+          # `eslint-plugin-unicorn` 59 uses ESLint 9 APIs.
+          - { eslint: 8, unicorn: 56 }
+          - { eslint: 9, unicorn: 59 }
+          - { eslint: 10, unicorn: 59 }
 
     steps:
       - name: Checkout Repo
@@ -138,13 +151,8 @@ jobs:
       - name: Install Dependencies
         run: yarn --immutable
 
-      - name: Install ESLint ${{ matrix.eslint }}
-        run: yarn add -D eslint@${{ matrix.eslint }}
-
-      # `eslint-plugin-unicorn` 59 uses ESLint 9 APIs.
-      - name: Downgrade eslint-plugin-unicorn for ESLint 8
-        if: ${{ matrix.eslint == 8 }}
-        run: yarn add -D eslint-plugin-unicorn@56
+      - name: Pin ESLint ${{ matrix.eslint }}
+        run: yarn add -D eslint@${{ matrix.eslint }} eslint-plugin-unicorn@${{ matrix.unicorn }}
 
       - name: Jest - flat
         run: yarn test:jest
