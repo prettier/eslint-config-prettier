@@ -43,6 +43,9 @@ export default [
     ignores: ["test-lint/flowtype.js"],
   },
   ...(hasBabelConflictRules ? [] : [{ ignores: ["test-lint/@babel.js"] }]),
+  // `@vitest/eslint-plugin` needs `structuredClone` (Node.js 17+), and no
+  // released version supports Node.js 16.
+  ...(canUseVitest ? [] : [{ ignores: ["test-lint/vitest.js"] }]),
   google,
   {
     plugins: {
@@ -151,14 +154,10 @@ export default [
       "react/jsx-no-bind": "off",
     },
   },
-  ...(canUseVitest
-    ? [
-        {
-          files: ["test-lint/vitest.js"],
-          rules: { "vitest/padding-around-test-blocks": "error" },
-        },
-      ]
-    : []),
+  {
+    files: ["test-lint/vitest.js"],
+    rules: { "vitest/padding-around-test-blocks": "error" },
+  },
   { files: ["test-lint/@stylistic.js"], ...stylistic.configs.all },
   {
     files: ["test-lint/@stylistic__js.js"],

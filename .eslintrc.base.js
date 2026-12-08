@@ -45,8 +45,13 @@ module.exports = {
     ecmaVersion: 2018,
     sourceType: "script",
   },
-  // `@babel/eslint-plugin` 8 removed the rules that test-lint/@babel.js needs.
-  ignorePatterns: hasBabelConflictRules ? [] : ["test-lint/@babel.js"],
+  ignorePatterns: [
+    // `@babel/eslint-plugin` 8 removed the rules that test-lint/@babel.js needs.
+    ...(hasBabelConflictRules ? [] : ["test-lint/@babel.js"]),
+    // `@vitest/eslint-plugin` needs `structuredClone` (Node.js 17+), and no
+    // released version supports Node.js 16.
+    ...(typeof structuredClone === "function" ? [] : ["test-lint/vitest.js"]),
+  ],
   env: {
     es6: true,
     node: true,
