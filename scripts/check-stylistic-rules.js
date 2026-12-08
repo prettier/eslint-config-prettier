@@ -46,17 +46,17 @@ for (const delimiter of ["", "/"])
       ] = severity;
     }
 
-const unlisted = Object.keys({
+const unlisted = Object.entries({
   ...rulesBySeverity.off,
   ...rulesBySeverity[0],
-}).filter((ruleName) => !Object.hasOwn(config.rules, ruleName));
+})
+  .filter(([ruleName]) => !Object.hasOwn(config.rules, ruleName))
+  .map(([ruleName, severity]) => `${ruleName}: ${JSON.stringify(severity)}`);
 
 deepEqual(
   unlisted,
   [],
-  `The following rules are missing from \`index.js\`: ${unlisted
-    .map((ruleName) => `${ruleName}: "off"`)
-    .join(", ")}`
+  `The following rules are missing from \`index.js\`: ${unlisted.join(", ")}`
 );
 
 // The special rules need a link definition and a caveat in the README.

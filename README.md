@@ -867,7 +867,6 @@ When you’re done, run `npm test` to verify that you got it all right. It runs 
 - `"test:eslint"` makes sure that the files in `test-lint/` pass ESLint when the exclusions from eslint-config-prettier are used. It also lints the code of eslint-config-prettier itself. It uses flat config, since ESLint 10 removed the eslintrc config system.
 - `"test:lint-verify-fail"` is run by a test in `test/lint-verify-fail.test.js`.
 - `"test:lint-rules"` is run by a test in `test/rules.test.js`.
-- `"test:stylistic"` checks that every `@stylistic` rule that conflicts with Prettier is turned off in `index.js`.
 - `"test:jest"` runs unit tests that check a number of things:
   - That eslint-plugin-foobar is mentioned in all the places shown above.
   - That no unknown rules are turned off. This helps catching typos, for example.
@@ -875,6 +874,8 @@ When you’re done, run `npm test` to verify that you got it all right. It runs 
 - `"test:cli-sanity"` and `"test:cli-sanity-warning"` are sanity checks for the CLI.
 
 `npm test` only covers flat config. To test the eslintrc config as well, install an ESLint version that still supports it (ESLint ≤ 9) and run `npm run test:eslintrc`, which runs the same scripts with `ESLINT_USE_FLAT_CONFIG=false`. With ESLint ≥ 9.20 you also need `eslint-find-rules@4`, which the CI jobs that downgrade ESLint pin as well.
+
+CI also runs `npm run test:stylistic`, which checks that every `@stylistic` rule that conflicts with Prettier is turned off in `index.js` and has a link and a caveat in this README.
 
 ## License
 

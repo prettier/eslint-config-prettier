@@ -3,7 +3,7 @@
 // This file is only used in `./.eslintrc.js` and in the tests – it’s not part
 // of the eslint-config-prettier npm package.
 //
-// NOTE: Keep this file in sync with `./eslint.base.config.js`!
+// NOTE: Keep this file in sync with `./eslint.base.config.mjs`!
 
 const config = require("./index.js");
 const { hasBabelConflictRules } = require("./scripts/babel-conflict-rules");
