@@ -15,12 +15,14 @@ import typescriptEslint from "@typescript-eslint/eslint-plugin";
 import standard from "eslint-plugin-standard";
 import babelOld from "eslint-plugin-babel";
 import flowtype from "eslint-plugin-flowtype";
+import ftFlow from "eslint-plugin-ft-flow";
 import google from "eslint-config-google";
 import prettier from "eslint-plugin-prettier/recommended";
 import react from "eslint-plugin-react";
 import unicorn from "eslint-plugin-unicorn";
 import vue from "eslint-plugin-vue";
 import globals from "globals";
+import * as hermesEslint from "hermes-eslint";
 
 import eslintrcBase from "./.eslintrc.base.js";
 
@@ -45,6 +47,7 @@ export default [
       "@stylistic/jsx": stylisticJsx,
       "@stylistic/ts": stylisticTs,
       "flowtype": fixupPluginRules(flowtype),
+      "ft-flow": ftFlow,
       standard,
     },
   },
@@ -77,6 +80,27 @@ export default [
         ? { parser: require(parser), ...parserOptions }
         : parserOptions,
     })),
+  {
+    files: ["test-lint/flowtype.js"],
+    rules: {
+      "ft-flow/object-type-delimiter": "off",
+    },
+  },
+  {
+    files: ["test-lint/ft-flow.js"],
+    languageOptions: {
+      parser: hermesEslint,
+    },
+    rules: {
+      ...Object.fromEntries(
+        Object.keys(flowtype.configs.recommended.rules).map((rule) => [
+          rule,
+          "off",
+        ])
+      ),
+      "flowtype/object-type-delimiter": "off",
+    },
+  },
   {
     files: ["test-lint/react.js"],
     ...react.configs.flat.all,

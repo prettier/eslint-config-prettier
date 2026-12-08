@@ -73,6 +73,7 @@ eslint-config-prettier not only turns off _core_ rules, but also some from these
 - [@typescript-eslint/eslint-plugin]
 - [eslint-plugin-babel]
 - [eslint-plugin-flowtype]
+- [eslint-plugin-ft-flow]
 - [eslint-plugin-react]
 - [eslint-plugin-standard]
 - [eslint-plugin-unicorn]
@@ -900,6 +901,7 @@ When you’re done, run `npm test` to verify that you got it all right. It runs 
 [curly]: https://eslint.org/docs/rules/curly
 [eslint-plugin-babel]: https://github.com/babel/eslint-plugin-babel
 [eslint-plugin-flowtype]: https://github.com/gajus/eslint-plugin-flowtype
+[eslint-plugin-ft-flow]: https://github.com/flow-typed/eslint-plugin-ft-flow
 [eslint-plugin-prettier-autofix-issue]: https://github.com/prettier/eslint-plugin-prettier#arrow-body-style-and-prefer-arrow-callback-issue
 [eslint-plugin-prettier-recommended]: https://github.com/prettier/eslint-plugin-prettier#recommended-configuration
 [eslint-plugin-prettier]: https://github.com/prettier/eslint-plugin-prettier
