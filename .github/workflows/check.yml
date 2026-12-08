@@ -32,13 +32,10 @@ jobs:
       - name: Install Dependencies
         run: yarn --immutable
 
+      # ESLint 10 removed the eslintrc config system. The eslintrc config is
+      # linted by the Node.js 20 job in `test.yml`, which downgrades ESLint.
       - name: ESLint - flat
         run: yarn test:eslint
-
-      - name: ESLint - eslintrc
-        run: yarn test:eslint
-        env:
-          ESLINT_USE_FLAT_CONFIG: "false"
 
       - name: Prettier
         run: yarn prettier --check .

@@ -864,7 +864,7 @@ Finally, you need to mention the plugin in several places:
 When you’re done, run `npm test` to verify that you got it all right. It runs several other npm scripts:
 
 - `"test:prettier"` checks that Prettier has been run on all files.
-- `"test:eslint"` makes sure that the files in `test-lint/` pass ESLint when the exclusions from eslint-config-prettier are used. It also lints the code of eslint-config-prettier itself.
+- `"test:eslint"` makes sure that the files in `test-lint/` pass ESLint when the exclusions from eslint-config-prettier are used. It also lints the code of eslint-config-prettier itself. It uses flat config, since ESLint 10 removed the eslintrc config system.
 - `"test:lint-verify-fail"` is run by a test in `test/lint-verify-fail.test.js`.
 - `"test:lint-rules"` is run by a test in `test/rules.test.js`.
 - `"test:jest"` runs unit tests that check a number of things:
@@ -872,6 +872,8 @@ When you’re done, run `npm test` to verify that you got it all right. It runs 
   - That no unknown rules are turned off. This helps catching typos, for example.
   - That the CLI works.
 - `"test:cli-sanity"` and `"test:cli-sanity-warning"` are sanity checks for the CLI.
+
+`npm test` only covers flat config. To test the eslintrc config as well, install an ESLint version that still supports it (ESLint ≤ 9) and run `npm run test:eslintrc`, which runs the same scripts with `ESLINT_USE_FLAT_CONFIG=false`.
 
 ## License
 

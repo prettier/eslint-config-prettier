@@ -142,7 +142,15 @@ test("there are no unknown rules", () => {
   }
 });
 
-test("support omitting all deprecated rules", () => {
+// `eslint-find-rules` (pinned in `.renovaterc`) does not support ESLint 10,
+// which removed the `useEslintrc` option. The eslintrc test runs keep covering
+// this on the CI jobs that downgrade ESLint to 8/9.
+const testDeprecatedRules =
+  Number(require("eslint/package.json").version.split(".")[0]) < 10
+    ? test
+    : test.skip;
+
+testDeprecatedRules("support omitting all deprecated rules", () => {
   const run = (env = {}, ...args) =>
     childProcess.spawnSync("yarn", ["test:deprecated", ...args], {
       encoding: "utf8",

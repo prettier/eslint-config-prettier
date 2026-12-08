@@ -103,11 +103,12 @@ module.exports = {
       parser: "@typescript-eslint/parser",
     },
     {
-      files: [
-        "test-lint/{react,flowtype,ft-flow}.js",
-        "test-lint/@stylistic__jsx.jsx",
-      ],
+      files: ["test-lint/{flowtype,ft-flow}.js"],
       parser: "@babel/eslint-parser",
+    },
+    {
+      files: ["test-lint/react.js", "test-lint/@stylistic__jsx.jsx"],
+      parserOptions: { ecmaFeatures: { jsx: true } },
     },
     {
       files: ["test-lint/flowtype.js"],

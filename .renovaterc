@@ -10,11 +10,11 @@
   ],
   "packageRules": [
     {
-      "description": "ESLint 10 removed the eslintrc config system, which `index.js` still supports, and eslint-plugin-react/eslint-plugin-ft-flow do not support ESLint 10 yet",
+      "description": "eslint-plugin-unicorn >= 60 adds recommended rules that require refactoring this repository’s published files, which is out of scope for dependency updates",
       "matchDepNames": [
-        "eslint"
+        "eslint-plugin-unicorn"
       ],
-      "allowedVersions": "<10.0.0"
+      "allowedVersions": "<60.0.0"
     },
     {
       "description": "@babel 8 is ESM-only and requires Node.js >= 22.18, while this project still tests Node.js 16/18/20",
@@ -22,13 +22,6 @@
         "/^@babel\\//"
       ],
       "allowedVersions": "<8.0.0"
-    },
-    {
-      "description": "eslint-plugin-unicorn >= 60 requires ESLint >= 10.4",
-      "matchDepNames": [
-        "eslint-plugin-unicorn"
-      ],
-      "allowedVersions": "<60.0.0"
     }
   ]
 }
