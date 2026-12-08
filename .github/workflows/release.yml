@@ -44,5 +44,3 @@ jobs:
           commit-message: "chore: release eslint-config-prettier"
           pr-title: "chore: release eslint-config-prettier"
           publish-script: yarn release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -91,9 +91,10 @@ jobs:
 
   # Pins the ESLint version independently of Node.js, so that a regression can
   # be attributed to ESLint instead of Node.js, and so that the eslintrc config
-  # keeps being tested even if the old Node.js versions are dropped. Node.js 22
-  # is the oldest still supported Node.js version that runs all ESLint versions
-  # below (ESLint 10 needs `^20.19 || ^22.13 || >=24`, and Node.js 20 is EOL).
+  # keeps being tested even if the old Node.js versions are dropped. Node.js LTS
+  # satisfies the engine requirements of every ESLint version below (ESLint 10
+  # needs `^20.19 || ^22.13 || >=24`); the Node.js versions are covered by the
+  # `test` job above.
   eslint:
     name: Test with ESLint ${{ matrix.eslint }}
 
@@ -119,10 +120,10 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Setup Node.js 22
+      - name: Setup Node.js LTS
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
+          node-version: lts/*
           cache: yarn
 
       - name: Install Dependencies
