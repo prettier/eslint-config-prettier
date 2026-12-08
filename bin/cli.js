@@ -20,8 +20,12 @@ try {
   experimentalApi = localRequire("eslint/use-at-your-own-risk");
 } catch (_error) {}
 
-const { ESLint, FlatESLint = experimentalApi.FlatESLint } =
-  localRequire("eslint");
+const { ESLint } = localRequire("eslint");
+
+// ESLint 10 removed `FlatESLint`: flat config is the only config system there,
+// and `ESLint` is its implementation. ESLint ≤ 9 needs `FlatESLint` for flat
+// config, as `ESLint` still defaults to eslintrc.
+const FlatESLint = experimentalApi.FlatESLint ?? ESLint;
 
 const SPECIAL_RULES_URL =
   "https://github.com/prettier/eslint-config-prettier#special-rules";
@@ -38,7 +42,7 @@ if (module === require.main) {
   }
 
   const eslint = new ESLint();
-  const flatESLint = FlatESLint === undefined ? undefined : new FlatESLint();
+  const flatESLint = new FlatESLint();
 
   Promise.all(
     args.map((file) => {

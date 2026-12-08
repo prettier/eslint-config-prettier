@@ -38,7 +38,7 @@ jobs:
           - 26
         include:
           # The newest ESLint version that each Node.js version can run, which
-          # is also the only version that can test the eslintrc config system:
+          # is also the only one that can test the eslintrc config system:
           # ESLint 10 removed it. `eslint-plugin-unicorn` 59 uses ESLint 9
           # APIs, so ESLint 8 needs 56.
           - { node: 16, eslint: 8, unicorn: 56 }
@@ -77,38 +77,15 @@ jobs:
         if: ${{ matrix.node == 16 }}
         run: yarn add -D eslint-plugin-vue@9 vue-eslint-parser@9 jest@29
 
-      - name: ESLint - eslintrc
-        if: ${{ matrix.eslint == 9 }}
-        run: yarn test:eslint
-        env:
-          ESLINT_USE_FLAT_CONFIG: "false"
-
-      - name: Jest - flat
-        run: yarn test:jest
+      - name: Flat config checks
+        run: yarn test:with-env
         env:
           ESLINT_CONFIG_PRETTIER_NO_DEPRECATED: "true"
+          ESLINT_USE_FLAT_CONFIG: "true"
 
-      - name: Jest - eslintrc
+      - name: eslintrc config checks
         if: ${{ matrix.eslint != 10 }}
-        run: yarn test:jest
-        env:
-          ESLINT_USE_FLAT_CONFIG: "false"
-
-      - name: CLI sanity - flat
-        run: yarn test:cli-sanity
-
-      - name: CLI sanity - eslintrc
-        if: ${{ matrix.eslint != 10 }}
-        run: yarn test:cli-sanity
-        env:
-          ESLINT_USE_FLAT_CONFIG: "false"
-
-      - name: CLI sanity warning - flat
-        run: yarn test:cli-sanity-warning
-
-      - name: CLI sanity warning - eslintrc
-        if: ${{ matrix.eslint != 10 }}
-        run: yarn test:cli-sanity-warning
+        run: yarn test:with-env
         env:
           ESLINT_USE_FLAT_CONFIG: "false"
 
@@ -154,31 +131,14 @@ jobs:
       - name: Pin ESLint ${{ matrix.eslint }}
         run: yarn add -D eslint@${{ matrix.eslint }} eslint-plugin-unicorn@${{ matrix.unicorn }}
 
-      - name: Jest - flat
-        run: yarn test:jest
+      - name: Flat config checks
+        run: yarn test:with-env
         env:
           ESLINT_CONFIG_PRETTIER_NO_DEPRECATED: "true"
+          ESLINT_USE_FLAT_CONFIG: "true"
 
-      - name: Jest - eslintrc
+      - name: eslintrc config checks
         if: ${{ matrix.eslint != 10 }}
-        run: yarn test:jest
-        env:
-          ESLINT_USE_FLAT_CONFIG: "false"
-
-      - name: CLI sanity - flat
-        run: yarn test:cli-sanity
-
-      - name: CLI sanity - eslintrc
-        if: ${{ matrix.eslint != 10 }}
-        run: yarn test:cli-sanity
-        env:
-          ESLINT_USE_FLAT_CONFIG: "false"
-
-      - name: CLI sanity warning - flat
-        run: yarn test:cli-sanity-warning
-
-      - name: CLI sanity warning - eslintrc
-        if: ${{ matrix.eslint != 10 }}
-        run: yarn test:cli-sanity-warning
+        run: yarn test:with-env
         env:
           ESLINT_USE_FLAT_CONFIG: "false"
