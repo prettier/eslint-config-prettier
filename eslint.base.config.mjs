@@ -25,6 +25,7 @@ import globals from "globals";
 import * as hermesEslint from "hermes-eslint";
 
 import eslintrcBase from "./.eslintrc.base.js";
+import { hasBabelConflictRules } from "./scripts/babel-conflict-rules.js";
 
 const require = createRequire(import.meta.url);
 
@@ -36,19 +37,23 @@ export default [
     // TODO: Figure out how to get flowtype running in flat config.
     ignores: ["test-lint/flowtype.js"],
   },
+  ...(hasBabelConflictRules ? [] : [{ ignores: ["test-lint/@babel.js"] }]),
   google,
   {
     plugins: {
       "@typescript-eslint": typescriptEslint,
-      "babel": babelOld,
-      "@babel": babelNew,
+      "babel": fixupPluginRules(babelOld),
+      // `@babel/eslint-plugin` 7 still uses removed ESLint context methods,
+      // which `fixupPluginRules` patches. (The rules are kept in `index.js`
+      // for users on `@babel/eslint-plugin` 7, even though v8 removed them.)
+      "@babel": fixupPluginRules(babelNew),
       "@stylistic": stylistic,
       "@stylistic/js": stylisticJs,
       "@stylistic/jsx": stylisticJsx,
       "@stylistic/ts": stylisticTs,
       "flowtype": fixupPluginRules(flowtype),
-      "ft-flow": ftFlow,
-      standard,
+      "ft-flow": fixupPluginRules(ftFlow),
+      "standard": fixupPluginRules(standard),
     },
   },
   {
@@ -56,7 +61,8 @@ export default [
     settings: flowtype.configs.recommended.settings,
   },
   prettier,
-  unicorn.configs["flat/recommended"],
+  // `eslint-plugin-unicorn` >= 60 dropped the `flat/` prefixed configs.
+  unicorn.configs["flat/recommended"] ?? unicorn.configs.recommended,
   ...vue.configs["flat/base"],
   ...vue.configs["flat/essential"],
   ...vue.configs["flat/strongly-recommended"],
@@ -74,12 +80,31 @@ export default [
   },
   ...eslintrcBase.overrides
     .filter(({ parser, parserOptions }) => parser || parserOptions)
-    .map(({ parser, parserOptions, ...override }) => ({
-      ...override,
-      languageOptions: parser
-        ? { parser: require(parser), ...parserOptions }
-        : parserOptions,
-    })),
+    .map(({ parser, parserOptions = {}, ...override }) => {
+      const { ecmaVersion, sourceType, ...restParserOptions } = parserOptions;
+      return {
+        ...override,
+        languageOptions: {
+          ...(parser && { parser: require(parser) }),
+          ...(ecmaVersion && { ecmaVersion }),
+          ...(sourceType && { sourceType }),
+          ...(Object.keys(restParserOptions).length > 0 && {
+            parserOptions: restParserOptions,
+          }),
+        },
+      };
+    }),
+  ...(hasBabelConflictRules
+    ? [
+        {
+          // test-lint/@babel.js covers this rule.
+          files: ["test-lint/babel.js"],
+          rules: {
+            "@babel/object-curly-spacing": "off",
+          },
+        },
+      ]
+    : []),
   {
     files: ["test-lint/flowtype.js"],
     rules: {
@@ -104,6 +129,11 @@ export default [
   {
     files: ["test-lint/react.js"],
     ...react.configs.flat.all,
+    // `eslint-plugin-react` does not support ESLint 10 yet (it still uses
+    // `context.getSourceCode()`), which `fixupPluginRules` patches.
+    plugins: {
+      react: fixupPluginRules(react),
+    },
     rules: {
       ...react.configs.flat.all.rules,
       "react/jsx-filename-extension": "off",

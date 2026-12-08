@@ -20,6 +20,8 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     strategy:
+      fail-fast: false
+
       matrix:
         os:
           - macOS-latest
@@ -33,19 +35,30 @@ jobs:
           - 20
           - 22
           - 24
-      fail-fast: false
+          - 26
+        include:
+          # The newest ESLint version that each Node.js version can run, which
+          # is also the only one that can test the eslintrc config system:
+          # ESLint 10 removed it. `eslint-plugin-unicorn` 59 uses ESLint 9
+          # APIs, so ESLint 8 needs 56.
+          - { node: 16, eslint: 8, unicorn: 56 }
+          - { node: 18, eslint: 8, unicorn: 56 }
+          - { node: 20, eslint: 9 }
+          - { node: 22, eslint: 10 }
+          - { node: 24, eslint: 10 }
+          - { node: 26, eslint: 10 }
 
     env:
       YARN_IGNORE_NODE: 1
 
     steps:
       - name: Checkout Repo
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
       - name: Setup Node.js ${{ matrix.node }}
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node }}
           cache: yarn
@@ -53,39 +66,96 @@ jobs:
       - name: Install Dependencies
         run: yarn --immutable
 
-      - name: Downgrade for Node ${{ matrix.node }}
-        if: ${{ matrix.node == 16 || matrix.node == 18 }}
-        run: yarn add -D eslint@8 eslint-plugin-unicorn@56
+      - name: Pin ESLint ${{ matrix.eslint }}
+        if: ${{ matrix.eslint != 10 }}
+        run: yarn add -D eslint@${{ matrix.eslint }} eslint-plugin-unicorn@${{ matrix.unicorn || 59 }}
 
-      # `vue-eslint-parser` and `eslint-plugin-vue` 10.x require Node.js 18.18+,
-      # and `vue-eslint-parser` 10.2+ uses `Array.prototype.findLastIndex`,
-      # which makes parsing `.vue` files fail on Node.js 16.
-      - name: Downgrade Vue tooling for Node ${{ matrix.node }}
+      # `eslint-find-rules` 5 passes the `useEslintrc` option that ESLint 9.20+
+      # removed, which throws.
+      - name: Pin eslint-find-rules for ESLint ${{ matrix.eslint }}
+        if: ${{ matrix.eslint == 9 }}
+        run: yarn add -D eslint-find-rules@4
+
+      # `@babel/*` 8 is ESM-only and requires Node.js >= 22.18.
+      - name: Pin @babel for Node.js ${{ matrix.node }}
+        if: ${{ matrix.node < 22 }}
+        run: yarn add -D @babel/core@7 @babel/eslint-parser@7 @babel/eslint-plugin@7 @babel/plugin-syntax-flow@7 @babel/plugin-syntax-jsx@7 @babel/plugin-transform-react-jsx@7
+
+      # `vue-eslint-parser`/`eslint-plugin-vue` 10.x need Node.js 18.18+,
+      # `vue-eslint-parser` 10.2+ uses `Array.prototype.findLastIndex` and
+      # `jest` 30 uses `os.availableParallelism` (Node.js 18.14+).
+      - name: Pin Vue tooling and Jest for Node.js 16
         if: ${{ matrix.node == 16 }}
-        run: yarn add -D eslint-plugin-vue@9 vue-eslint-parser@9
+        run: yarn add -D eslint-plugin-vue@9 vue-eslint-parser@9 jest@29
 
-      - name: Jest - flat
-        run: yarn test:jest
+      - name: Flat config checks
+        run: yarn test:with-env
         env:
           ESLINT_CONFIG_PRETTIER_NO_DEPRECATED: "true"
+          ESLINT_USE_FLAT_CONFIG: "true"
 
-      - name: Jest - eslintrc
-        run: yarn test:jest
+      - name: eslintrc config checks
+        if: ${{ matrix.eslint != 10 }}
+        run: yarn test:with-env
         env:
           ESLINT_USE_FLAT_CONFIG: "false"
 
-      - name: CLI sanity - flat
-        run: yarn test:cli-sanity
+  # Pins the ESLint version independently of Node.js, so that a regression can
+  # be attributed to ESLint instead of Node.js, and so that the eslintrc config
+  # keeps being tested even if the old Node.js versions are dropped. Node.js LTS
+  # satisfies the engine requirements of every ESLint version below (ESLint 10
+  # needs `^20.19 || ^22.13 || >=24`); the Node.js versions are covered by the
+  # `test` job above.
+  eslint:
+    name: Test with ESLint ${{ matrix.eslint }}
 
-      - name: CLI sanity - eslintrc
-        run: yarn test:cli-sanity
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+
+      matrix:
+        eslint:
+          - 8
+          - 9
+          - 10
+        include:
+          # `eslint-plugin-unicorn` 59 uses ESLint 9 APIs.
+          - { eslint: 8, unicorn: 56 }
+
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js LTS
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+          cache: yarn
+
+      - name: Install Dependencies
+        run: yarn --immutable
+
+      - name: Pin ESLint ${{ matrix.eslint }}
+        if: ${{ matrix.eslint != 10 }}
+        run: yarn add -D eslint@${{ matrix.eslint }} eslint-plugin-unicorn@${{ matrix.unicorn || 59 }}
+
+      # `eslint-find-rules` 5 passes the `useEslintrc` option that ESLint 9.20+
+      # removed, which throws.
+      - name: Pin eslint-find-rules for ESLint ${{ matrix.eslint }}
+        if: ${{ matrix.eslint == 9 }}
+        run: yarn add -D eslint-find-rules@4
+
+      - name: Flat config checks
+        run: yarn test:with-env
         env:
-          ESLINT_USE_FLAT_CONFIG: "false"
+          ESLINT_CONFIG_PRETTIER_NO_DEPRECATED: "true"
+          ESLINT_USE_FLAT_CONFIG: "true"
 
-      - name: CLI sanity warning - flat
-        run: yarn test:cli-sanity-warning
-
-      - name: CLI sanity warning - eslintrc
-        run: yarn test:cli-sanity-warning
+      - name: eslintrc config checks
+        if: ${{ matrix.eslint != 10 }}
+        run: yarn test:with-env
         env:
           ESLINT_USE_FLAT_CONFIG: "false"

@@ -19,12 +19,12 @@ jobs:
 
     steps:
       - name: Checkout Repo
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
       - name: Setup Node.js LTS
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: lts/*
           cache: yarn
@@ -32,13 +32,13 @@ jobs:
       - name: Install Dependencies
         run: yarn --immutable
 
+      # ESLint 10 removed the eslintrc config system, so the eslintrc config is
+      # linted by the `test.yml` jobs that downgrade ESLint instead.
       - name: ESLint - flat
         run: yarn test:eslint
 
-      - name: ESLint - eslintrc
-        run: yarn test:eslint
-        env:
-          ESLINT_USE_FLAT_CONFIG: "false"
+      - name: Stylistic rules are in sync
+        run: yarn test:stylistic
 
       - name: Prettier
         run: yarn prettier --check .

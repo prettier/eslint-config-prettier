@@ -36,11 +36,11 @@ describe("does not flag", () => {
     `);
   });
 
-  results.forEach(({ pattern, result }) => {
+  for (const { pattern, result } of results) {
     test(pattern, () => {
       expect(result).toEqual(results[0].result);
     });
-  });
+  }
 });
 
 describe("does flag", () => {
@@ -62,11 +62,11 @@ describe("does flag", () => {
     `);
   });
 
-  results.forEach(({ pattern, result }) => {
+  for (const { pattern, result } of results) {
     test(pattern, () => {
       expect(result).toEqual(results[0].result);
     });
-  });
+  }
 });
 
 test("no results", () => {

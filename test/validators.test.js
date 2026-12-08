@@ -17,13 +17,17 @@ expect.extend({
 function rule(name, { valid, invalid }) {
   test(name, () => {
     const validator = validators[name];
-    valid.forEach((options) => expect(validator).toPass(options));
-    invalid.forEach((options) => expect(validator).not.toPass(options));
+    for (const options of valid) {
+      expect(validator).toPass(options);
+    }
+    for (const options of invalid) {
+      expect(validator).not.toPass(options);
+    }
   });
 }
 
 rule("curly", {
-  valid: [[], , ["all"], ["multi"], ["multi", "consistent"]],
+  valid: [[], ["all"], ["multi"], ["multi", "consistent"]],
   invalid: [["multi-line"], ["multi-or-nest"], ["multi-line", "consistent"]],
 });
 

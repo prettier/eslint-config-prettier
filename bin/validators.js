@@ -36,7 +36,7 @@ module.exports = {
     }
 
     const firstOption = options[0];
-    return firstOption ? firstOption.allowParens === false : false;
+    return Boolean(firstOption) && firstOption.allowParens === false;
   },
 
   "no-tabs"({ options }) {
