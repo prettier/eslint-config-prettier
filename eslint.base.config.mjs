@@ -31,6 +31,9 @@ import { hasBabelConflictRules } from "./scripts/babel-conflict-rules.js";
 
 const require = createRequire(import.meta.url);
 
+// `@vitest/eslint-plugin` needs `structuredClone` (Node.js 17+).
+const canUseVitest = typeof structuredClone === "function";
+
 export default [
   {
     ignores: require("./package.json").eslintIgnore,
@@ -148,10 +151,14 @@ export default [
       "react/jsx-no-bind": "off",
     },
   },
-  {
-    files: ["test-lint/vitest.js"],
-    rules: { "vitest/padding-around-test-blocks": "error" },
-  },
+  ...(canUseVitest
+    ? [
+        {
+          files: ["test-lint/vitest.js"],
+          rules: { "vitest/padding-around-test-blocks": "error" },
+        },
+      ]
+    : []),
   { files: ["test-lint/@stylistic.js"], ...stylistic.configs.all },
   {
     files: ["test-lint/@stylistic__js.js"],

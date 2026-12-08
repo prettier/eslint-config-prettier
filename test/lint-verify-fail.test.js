@@ -21,7 +21,9 @@ const testLintFiles = fs
       // TODO: Figure out how to get flowtype running in flat config.
       (useEslintrc || name !== "flowtype.js") &&
       // `@babel/eslint-plugin` 8 has no rule that conflicts with Prettier.
-      (hasBabelConflictRules || name !== "@babel.js")
+      (hasBabelConflictRules || name !== "@babel.js") &&
+      // `@vitest/eslint-plugin` needs `structuredClone` (Node.js 17+).
+      (typeof structuredClone === "function" || name !== "vitest.js")
   );
 
 /**
