@@ -57,6 +57,13 @@ jobs:
         if: ${{ matrix.node == 16 || matrix.node == 18 }}
         run: yarn add -D eslint@8 eslint-plugin-unicorn@56
 
+      # `vue-eslint-parser` and `eslint-plugin-vue` 10.x require Node.js 18.18+,
+      # and `vue-eslint-parser` 10.2+ uses `Array.prototype.findLastIndex`,
+      # which makes parsing `.vue` files fail on Node.js 16.
+      - name: Downgrade Vue tooling for Node ${{ matrix.node }}
+        if: ${{ matrix.node == 16 }}
+        run: yarn add -D eslint-plugin-vue@9 vue-eslint-parser@9
+
       - name: Jest - flat
         run: yarn test:jest
         env:
