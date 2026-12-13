@@ -199,7 +199,8 @@ testDeprecatedRules("support omitting all deprecated rules", () => {
     ESLINT_CONFIG_PRETTIER_NO_DEPRECATED: "true",
   });
 
-  expect(result1.status).not.toBe(0);
+  expect(result1.status).toBe(1);
+  expect(result1.stdout).toContain("deprecated rules");
   expect(result2.status).toBe(0);
 
   const result3 = run(
@@ -215,6 +216,7 @@ testDeprecatedRules("support omitting all deprecated rules", () => {
     "--flatConfig"
   );
 
-  expect(result3.status).not.toBe(0);
+  expect(result3.status).toBe(1);
+  expect(result3.stdout).toContain("deprecated rules");
   expect(result4.status).toBe(0);
 });
