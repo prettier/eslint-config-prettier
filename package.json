@@ -113,6 +113,9 @@
     "vue-eslint-parser": "^10.5.1",
     "yarn-berry-deduplicate": "^8.0.0"
   },
+  "resolutions": {
+    "window-size@npm:^0.3.0": "patch:window-size@npm%3A0.3.0#~/.yarn/patches/window-size-npm-0.3.0-1e36d19ab4.patch"
+  },
   "publishConfig": {
     "provenance": true
   },

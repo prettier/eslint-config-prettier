@@ -1,5 +1,6 @@
 .yarn/*
 !.yarn/plugins
+!.yarn/patches
 !.yarn/releases
 /build/
 /node_modules/

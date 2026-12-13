@@ -7308,12 +7308,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"window-size@npm:^0.3.0":
+"window-size@npm:0.3.0":
   version: 0.3.0
   resolution: "window-size@npm:0.3.0"
   bin:
     window-size: cli.js
   checksum: 10c0/c3023818d9e8d8aeb7e2bc887d611ea0deccf06fe4a9a6df8f6d85bd3a7edf576aed93f4291cc0a515e2d6bdd76313ea08e899119a04e662d262bd88fd0893e3
+  languageName: node
+  linkType: hard
+
+"window-size@patch:window-size@npm%3A0.3.0#~/.yarn/patches/window-size-npm-0.3.0-1e36d19ab4.patch":
+  version: 0.3.0
+  resolution: "window-size@patch:window-size@npm%3A0.3.0#~/.yarn/patches/window-size-npm-0.3.0-1e36d19ab4.patch::version=0.3.0&hash=44292a"
+  bin:
+    window-size: cli.js
+  checksum: 10c0/cce09c2eb52d9294e3fd35dcd425dc0d1b5348077eb2b942179d47d635ec8c0f590826a43e070c36afa0c6b8d60eca4604a2d6b9449cc82aa51cb6118679f5fa
   languageName: node
   linkType: hard
 
