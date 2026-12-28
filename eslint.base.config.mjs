@@ -18,6 +18,7 @@ import flowtype from "eslint-plugin-flowtype";
 import ftFlow from "eslint-plugin-ft-flow";
 import google from "eslint-config-google";
 import html from "@html-eslint/eslint-plugin";
+import importPlugin from "eslint-plugin-import";
 import prettier from "eslint-plugin-prettier/recommended";
 import react from "eslint-plugin-react";
 import unicorn from "eslint-plugin-unicorn";
@@ -57,6 +58,7 @@ export default [
       "@stylistic/ts": stylisticTs,
       "flowtype": fixupPluginRules(flowtype),
       "ft-flow": fixupPluginRules(ftFlow),
+      "import": importPlugin,
       "standard": fixupPluginRules(standard),
       vitest,
     },

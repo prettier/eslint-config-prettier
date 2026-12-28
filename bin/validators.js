@@ -13,6 +13,11 @@ module.exports = {
     return firstOption !== "multi-line" && firstOption !== "multi-or-nest";
   },
 
+  "import/newline-after-import"({ options }) {
+    const { count = 1 } = options[0] ?? {};
+    return count === 1;
+  },
+
   "lines-around-comment"({ options }) {
     if (options.length === 0) {
       return false;

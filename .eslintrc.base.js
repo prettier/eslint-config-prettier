@@ -70,6 +70,8 @@ module.exports = {
     "flowtype/object-type-delimiter": ["error", "semicolon"],
     // Force a conflict with Prettier in test-lint/ft-flow.js.
     "ft-flow/object-type-delimiter": ["error", "semicolon"],
+    // Force a conflict with Prettier in test-lint/import.js.
+    "import/newline-after-import": ["error", { count: 2 }],
     "react/jsx-filename-extension": "off",
     "react/jsx-no-bind": "off",
     // Force a conflict with Prettier in test-lint/standard.js.
