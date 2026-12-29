@@ -29,6 +29,7 @@ exports.rules = {
   "@typescript-eslint/quotes": specialRule,
   "babel/quotes": specialRule,
   "import/newline-after-import": specialRule,
+  "import-x/newline-after-import": specialRule,
   "unicorn/template-indent": specialRule,
   "vue/html-self-closing": specialRule,
   "vue/max-len": specialRule,

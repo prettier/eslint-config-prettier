@@ -30,6 +30,7 @@ import vitest from "@vitest/eslint-plugin";
 import eslintrcBase from "./.eslintrc.base.js";
 import { hasBabelConflictRules } from "./scripts/babel-conflict-rules.js";
 import { canUseVitestPlugin } from "./scripts/vitest-plugin.js";
+import { canUseImportXPlugin } from "./scripts/import-x-plugin.js";
 
 const require = createRequire(import.meta.url);
 
@@ -42,6 +43,7 @@ export default [
     ignores: ["test-lint/flowtype.js"],
   },
   ...(hasBabelConflictRules ? [] : [{ ignores: ["test-lint/@babel.js"] }]),
+  ...(canUseImportXPlugin ? [] : [{ ignores: ["test-lint/import-x.js"] }]),
   ...(canUseVitestPlugin ? [] : [{ ignores: ["test-lint/vitest.js"] }]),
   google,
   {
@@ -59,6 +61,9 @@ export default [
       "flowtype": fixupPluginRules(flowtype),
       "ft-flow": fixupPluginRules(ftFlow),
       "import": importPlugin,
+      ...(canUseImportXPlugin && {
+        "import-x": require("eslint-plugin-import-x"),
+      }),
       "standard": fixupPluginRules(standard),
       vitest,
     },

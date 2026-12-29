@@ -3,6 +3,11 @@
 // These validator functions answer the question “Is the config valid?” – return
 // `false` if the options DO conflict with Prettier, and `true` if they don’t.
 
+function newlineAfterImport({ options }) {
+  const { count = 1 } = options[0] ?? {};
+  return count === 1;
+}
+
 module.exports = {
   "curly"({ options }) {
     if (options.length === 0) {
@@ -13,10 +18,8 @@ module.exports = {
     return firstOption !== "multi-line" && firstOption !== "multi-or-nest";
   },
 
-  "import/newline-after-import"({ options }) {
-    const { count = 1 } = options[0] ?? {};
-    return count === 1;
-  },
+  "import/newline-after-import": newlineAfterImport,
+  "import-x/newline-after-import": newlineAfterImport,
 
   "lines-around-comment"({ options }) {
     if (options.length === 0) {

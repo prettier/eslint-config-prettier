@@ -10,6 +10,7 @@ const fs = require("fs");
 const path = require("path");
 
 const { hasBabelConflictRules } = require("../scripts/babel-conflict-rules");
+const { canUseImportXPlugin } = require("../scripts/import-x-plugin");
 const { canUseVitestPlugin } = require("../scripts/vitest-plugin");
 
 const useEslintrc = process.env.ESLINT_USE_FLAT_CONFIG === "false";
@@ -23,6 +24,7 @@ const testLintFiles = fs
       (useEslintrc || name !== "flowtype.js") &&
       // `@babel/eslint-plugin` 8 has no rule that conflicts with Prettier.
       (hasBabelConflictRules || name !== "@babel.js") &&
+      (canUseImportXPlugin || name !== "import-x.js") &&
       (canUseVitestPlugin || name !== "vitest.js")
   );
 
