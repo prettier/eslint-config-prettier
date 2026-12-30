@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: c240fc336c0dba752c40ec50b955926007f6a8a2)"use strict";
+"use strict";
 
 const includeDeprecated = !process.env.ESLINT_CONFIG_PRETTIER_NO_DEPRECATED;
 
