@@ -1,4 +1,4 @@
-"use strict";
+successfully downloaded text file (SHA: c240fc336c0dba752c40ec50b955926007f6a8a2)"use strict";
 
 const includeDeprecated = !process.env.ESLINT_CONFIG_PRETTIER_NO_DEPRECATED;
 
@@ -45,6 +45,7 @@ exports.rules = {
   "@html-eslint/no-multiple-empty-lines": "off",
   "@html-eslint/no-trailing-spaces": "off",
   "@html-eslint/quotes": "off",
+  "@html-eslint/require-closing-tags": "off",
   "@stylistic/array-bracket-newline": "off",
   "@stylistic/array-bracket-spacing": "off",
   "@stylistic/array-element-newline": "off",
@@ -281,6 +282,7 @@ exports.rules = {
   "html/no-multiple-empty-lines": "off",
   "html/no-trailing-spaces": "off",
   "html/quotes": "off",
+  "html/require-closing-tags": "off",
   "react/jsx-child-element-spacing": "off",
   "react/jsx-closing-bracket-location": "off",
   "react/jsx-closing-tag-location": "off",
