@@ -246,6 +246,8 @@ For maximum ease of use, the special rules are disabled by default (provided tha
 
 ### [@html-eslint/require-closing-tags]
 
+(The following applies to `html/require-closing-tags` as well.)
+
 **This rule requires certain options.**
 
 This rule enforces whether void elements and custom elements should be closed with a self-closing tag or not.
