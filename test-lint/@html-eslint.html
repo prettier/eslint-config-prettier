@@ -10,5 +10,11 @@
   </head>
   <body>
     <div class="container" id="app" data-role="main">content</div>
+    <!--
+      Prettier always writes void elements as self-closing (`<br />`), but
+      `@html-eslint/require-closing-tags` disallows that with its default
+      `selfClosing: "never"` option.
+    -->
+    <br />
   </body>
 </html>

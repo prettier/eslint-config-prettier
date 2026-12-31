@@ -11,6 +11,8 @@ exports.rules = {
   // in the deprecated section below.
   "curly": specialRule,
   "no-unexpected-multiline": specialRule,
+  "@html-eslint/require-closing-tags": specialRule,
+  "html/require-closing-tags": specialRule,
   "@stylistic/lines-around-comment": specialRule,
   "@stylistic/max-len": specialRule,
   "@stylistic/no-confusing-arrow": specialRule,
