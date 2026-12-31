@@ -7,6 +7,7 @@
 
 const config = require("./index.js");
 const { hasBabelConflictRules } = require("./scripts/babel-conflict-rules");
+const { canUseImportXPlugin } = require("./scripts/import-x-plugin");
 const { canUseVitestPlugin } = require("./scripts/vitest-plugin");
 
 const includeDeprecated = !process.env.ESLINT_CONFIG_PRETTIER_NO_DEPRECATED;
@@ -30,13 +31,10 @@ module.exports = {
           const pluginName = parts[0];
           // The following are ESM only without eslintrc supported now, and
           // `html` is only another namespace of `@html-eslint`.
-          return [
-            "@stylistic",
-            "@vitest",
-            "html",
-            "unicorn",
-            "vitest",
-          ].includes(pluginName)
+          return (!canUseImportXPlugin && pluginName === "import-x") ||
+            ["@stylistic", "@vitest", "html", "unicorn", "vitest"].includes(
+              pluginName
+            )
             ? []
             : pluginName;
         })
@@ -49,6 +47,7 @@ module.exports = {
   ignorePatterns: [
     // `@babel/eslint-plugin` 8 removed the rules that test-lint/@babel.js needs.
     ...(hasBabelConflictRules ? [] : ["test-lint/@babel.js"]),
+    ...(canUseImportXPlugin ? [] : ["test-lint/import-x.js"]),
     ...(canUseVitestPlugin ? [] : ["test-lint/vitest.js"]),
   ],
   env: {
@@ -133,6 +132,20 @@ module.exports = {
     }),
   },
   overrides: [
+    {
+      files: ["test-lint/import.js"],
+      parserOptions: { sourceType: "script" },
+      rules: { "import/newline-after-import": ["error", { count: 2 }] },
+    },
+    ...(canUseImportXPlugin
+      ? [
+          {
+            files: ["test-lint/import-x.js"],
+            parserOptions: { sourceType: "script" },
+            rules: { "import-x/newline-after-import": ["error", { count: 2 }] },
+          },
+        ]
+      : []),
     {
       files: ["test-lint/@html-eslint.html"],
       extends: ["plugin:@html-eslint/recommended-legacy"],

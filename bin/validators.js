@@ -19,6 +19,11 @@ const requireClosingTags = ({ options }) => {
   );
 };
 
+function newlineAfterImport({ options }) {
+  const { count = 1 } = options[0] ?? {};
+  return count === 1;
+}
+
 module.exports = {
   "@html-eslint/require-closing-tags": requireClosingTags,
   "html/require-closing-tags": requireClosingTags,
@@ -30,6 +35,9 @@ module.exports = {
     const firstOption = options[0];
     return firstOption !== "multi-line" && firstOption !== "multi-or-nest";
   },
+
+  "import/newline-after-import": newlineAfterImport,
+  "import-x/newline-after-import": newlineAfterImport,
 
   "lines-around-comment"({ options }) {
     if (options.length === 0) {

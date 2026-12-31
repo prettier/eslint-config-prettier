@@ -100,6 +100,21 @@ test("conflicting options", () => {
   `);
 });
 
+describe.each(["import", "import-x"])("%s/newline-after-import", (plugin) => {
+  test.each([
+    [[], 0],
+    [[{ count: 1, exactCount: true }], 0],
+    [[{ count: 2 }], 2],
+    [[{ count: 2, exactCount: true }], 2],
+  ])("checks options %j", (options, code) => {
+    const result = cli.processRules(
+      createRules([[`${plugin}/newline-after-import`, ...options]], "error")
+    );
+
+    expect(result.code).toBe(code);
+  });
+});
+
 test("special rules", () => {
   const rules = ["strict", "no-unexpected-multiline"];
   expect(cli.processRules(createRules(rules, "error"))).toMatchInlineSnapshot(`
