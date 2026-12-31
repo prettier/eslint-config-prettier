@@ -1,0 +1,25 @@
+diff --git a/index.js b/index.js
+index 1a51c97de48056c27af0c8b1e9a9d84914d5764c..d78097ef67789306c9e849a4782f1e8486f3312a 100644
+--- a/index.js
++++ b/index.js
+@@ -8,7 +8,5 @@
+  */
+-
++
+ var tty = require('tty');
+-var os = require('os');
+-var execSync = require('child_process').execSync;
+-
++
+ module.exports = (function () {
+@@ -28,10 +26,4 @@
+     }
+-  } else if (os.release().startsWith('10')) {
+-    var numberPattern = /\d+/g;
+-    var cmd = 'wmic path Win32_VideoController get CurrentHorizontalResolution,CurrentVerticalResolution';
+-    var code = execSync(cmd).toString('utf8');
+-    var res = code.match(numberPattern);
+-    return { height: ~~res[1], width: ~~res[0] };
+   } else {
+     return { height: undefined, width: undefined };
+   }
