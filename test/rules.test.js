@@ -9,6 +9,7 @@ const fs = require("fs");
 const path = require("path");
 const config = require("../");
 const { hasBabelConflictRules } = require("../scripts/babel-conflict-rules");
+const { canUseImportXPlugin } = require("../scripts/import-x-plugin");
 
 const ROOT = path.join(__dirname, "..");
 const TEST_CONFIG_DIR = path.join(ROOT, "test-config");
@@ -58,7 +59,9 @@ function createTestConfigDir() {
   // Note: With flat config, ESLint throws errors for _removed_ rules if
   // set to anything other than "off".
   const newRules = Object.fromEntries(
-    Object.keys(config.rules).map((ruleName) => [ruleName, "warn"])
+    Object.keys(config.rules)
+      .filter((name) => canUseImportXPlugin || !name.startsWith("import-x/"))
+      .map((ruleName) => [ruleName, "warn"])
   );
 
   const newConfig = { ...config, rules: newRules };

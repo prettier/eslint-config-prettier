@@ -76,6 +76,8 @@ eslint-config-prettier not only turns off _core_ rules, but also some from these
 - [eslint-plugin-babel]
 - [eslint-plugin-flowtype]
 - [eslint-plugin-ft-flow]
+- [eslint-plugin-import]
+- [eslint-plugin-import-x]
 - [eslint-plugin-react]
 - [eslint-plugin-standard]
 - [eslint-plugin-unicorn]
@@ -295,6 +297,14 @@ Example ESLint configuration:
   }
 }
 ```
+
+### [import/newline-after-import]
+
+(The following applies to [import-x/newline-after-import] as well.)
+
+**This rule requires certain options.**
+
+Prettier preserves one blank line between statements and collapses consecutive blank lines to one. Use the default `count` of `1` if you re-enable this rule. The CLI helper reports configurations that require two or more blank lines.
 
 ### [lines-around-comment] \(deprecated)
 
@@ -909,6 +919,8 @@ CI also runs `npm run test:stylistic`, which checks that every `@stylistic` rule
 [eslint-plugin-babel]: https://github.com/babel/eslint-plugin-babel
 [eslint-plugin-flowtype]: https://github.com/gajus/eslint-plugin-flowtype
 [eslint-plugin-ft-flow]: https://github.com/flow-typed/eslint-plugin-ft-flow
+[eslint-plugin-import]: https://github.com/import-js/eslint-plugin-import
+[eslint-plugin-import-x]: https://github.com/un-ts/eslint-plugin-import-x
 [eslint-plugin-prettier-autofix-issue]: https://github.com/prettier/eslint-plugin-prettier#arrow-body-style-and-prefer-arrow-callback-issue
 [eslint-plugin-prettier-recommended]: https://github.com/prettier/eslint-plugin-prettier#recommended-configuration
 [eslint-plugin-prettier]: https://github.com/prettier/eslint-plugin-prettier
@@ -919,6 +931,8 @@ CI also runs `npm run test:stylistic`, which checks that every `@stylistic` rule
 [eslint-plugin-vue]: https://github.com/vuejs/eslint-plugin-vue
 [eslint.config.js (flat config)]: https://eslint.org/docs/latest/use/configure/configuration-files-new
 [eslintrc]: https://eslint.org/docs/latest/use/configure/configuration-files
+[import/newline-after-import]: https://github.com/import-js/eslint-plugin-import/blob/main/docs/rules/newline-after-import.md
+[import-x/newline-after-import]: https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/newline-after-import.md
 [lines-around-comment]: https://eslint.org/docs/rules/lines-around-comment
 [max-len]: https://eslint.org/docs/rules/max-len
 [multiple configuration files]: https://eslint.org/docs/user-guide/configuring#configuration-cascading-and-hierarchy
