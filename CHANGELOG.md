@@ -1,5 +1,15 @@
 # eslint-config-prettier
 
+## 10.3.0
+
+### Minor Changes
+
+- [#394](https://github.com/prettier/eslint-config-prettier/pull/394) [`bb73dae`](https://github.com/prettier/eslint-config-prettier/commit/bb73dae34695c7b8df481d233d728b032d0cafde) Thanks [@fregante](https://github.com/fregante)! - Turn off `@html-eslint/require-closing-tags` (and its `html/*` alias) as a special rule, with a CLI validator for its options.
+
+  It conflicts with Prettier at its default `selfClosing: "never"` option: Prettier always writes void elements as self-closing (`<br />`, `<img />`). With `selfClosing: "always"` the rule can still be used together with Prettier.
+
+- [#393](https://github.com/prettier/eslint-config-prettier/pull/393) [`882d59d`](https://github.com/prettier/eslint-config-prettier/commit/882d59d8c2c6c65af7f03d1f8c156ebf4ebf59c1) Thanks [@shi1720](https://github.com/shi1720)! - Disable `import/newline-after-import` and `import-x/newline-after-import` by default and report conflicting blank-line counts in the CLI helper.
+
 ## 10.2.0
 
 ### Minor Changes
