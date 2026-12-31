@@ -242,6 +242,38 @@ There a few rules that eslint-config-prettier disables that actually can be enab
 
 For maximum ease of use, the special rules are disabled by default (provided that you include all needed things in `"extends"`). If you want them, you need to explicitly specify them in your ESLint config.
 
+### [@html-eslint/require-closing-tags]
+
+**This rule requires certain options.**
+
+This rule enforces whether void elements and custom elements should be closed with a self-closing tag or not.
+
+With its default options it conflicts with Prettier, which always writes _void_ elements as self-closing:
+
+<!-- prettier-ignore -->
+```html
+<img />
+<br />
+```
+
+If you like this rule, it can be used just fine with Prettier as long as you set `selfClosing` to `"always"` and leave `selfClosingCustomPatterns` empty, since Prettier expands self-closing non-void elements to use explicit closing tags.
+
+Example ESLint configuration:
+
+<!-- prettier-ignore -->
+```json
+{
+  "rules": {
+    "@html-eslint/require-closing-tags": [
+      "error",
+      {
+        "selfClosing": "always"
+      }
+    ]
+  }
+}
+```
+
 ### [arrow-body-style] and [prefer-arrow-callback]
 
 **These rules might cause problems if using [eslint-plugin-prettier] and `--fix`.**
@@ -885,6 +917,7 @@ CI also runs `npm run test:stylistic`, which checks that every `@stylistic` rule
 
 [@babel/eslint-plugin]: https://github.com/babel/babel/tree/main/eslint/babel-eslint-plugin
 [@html-eslint/eslint-plugin]: https://github.com/yeonjuan/html-eslint
+[@html-eslint/require-closing-tags]: https://html-eslint.org/docs/rules/require-closing-tags
 [@stylistic/eslint-plugin]: https://github.com/eslint-stylistic/eslint-stylistic
 [@stylistic/lines-around-comment]: https://eslint.style/rules/default/lines-around-comment
 [@stylistic/js/lines-around-comment]: https://eslint.style/rules/js/lines-around-comment

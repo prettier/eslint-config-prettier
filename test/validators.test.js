@@ -122,3 +122,31 @@ rule("vue/html-self-closing", {
   ],
   invalid: [[], [null], [{ html: null }], [{ html: { void: "always" } }]],
 });
+
+rule("@html-eslint/require-closing-tags", {
+  valid: [
+    [{ selfClosing: "always" }],
+    [{ selfClosing: "always", selfClosingCustomPatterns: [] }],
+  ],
+  invalid: [
+    [],
+    [null],
+    [{ selfClosing: "never" }],
+    [{ selfClosing: "any" }],
+    [{ selfClosing: "always", selfClosingCustomPatterns: ["-"] }],
+  ],
+});
+
+rule("html/require-closing-tags", {
+  valid: [
+    [{ selfClosing: "always" }],
+    [{ selfClosing: "always", selfClosingCustomPatterns: [] }],
+  ],
+  invalid: [
+    [],
+    [null],
+    [{ selfClosing: "never" }],
+    [{ selfClosing: "any" }],
+    [{ selfClosing: "always", selfClosingCustomPatterns: ["-"] }],
+  ],
+});

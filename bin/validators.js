@@ -3,7 +3,25 @@
 // These validator functions answer the question “Is the config valid?” – return
 // `false` if the options DO conflict with Prettier, and `true` if they don’t.
 
+// `html` is only another namespace of `@html-eslint`, so the two entries
+// share this validator.
+const requireClosingTags = ({ options }) => {
+  if (options.length === 0) {
+    return false;
+  }
+
+  const firstOption = options[0];
+  return (
+    Boolean(firstOption) &&
+    firstOption.selfClosing === "always" &&
+    (firstOption.selfClosingCustomPatterns == null ||
+      firstOption.selfClosingCustomPatterns.length === 0)
+  );
+};
+
 module.exports = {
+  "@html-eslint/require-closing-tags": requireClosingTags,
+  "html/require-closing-tags": requireClosingTags,
   "curly"({ options }) {
     if (options.length === 0) {
       return true;
